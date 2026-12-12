@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Lugar Especial",
       "kexborn-world-manager.settlement": "Asentamiento",
-      "kexborn-world-manager.organization": "Organización"
+      "kexborn-world-manager.organization": "Organización",
+      "kexborn-world-manager.faction": "Facción"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Facción",
+      "kexborn-world-manager.faction": "Facción (Obsoleto)",
       "kexborn-world-manager.city-structure": "Estructura de la Ciudad",
       "kexborn-world-manager.organization-feature": "Característica de la Organización"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Tema",
       "ThemeHint": "Selecciona el estilo visual para las hojas (se aplica a todos los jugadores).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
-      "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeDND": "Clásico (Claro)",
+      "ThemeDNDDark": "Clásico (Oscuro)",
+      "ThemeDark": "Fantasía Oscura",
+      "ThemeScifiLightBlue": "Sci-Fi Light blue",
+      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
+      "ThemeScifiRed": "Sci-Fi Red",
+      "ThemeScifiGreen": "Sci-Fi Green",
+      "ThemeScifiOrange": "Sci-Fi Orange",
+      "ThemeScifiViolet": "Sci-Fi Violet",
+      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeUniversal": "Universal (Claro)",
+      "ThemeUniversalDark": "Universal (Oscuro)",
       
       "InfraViewName": "Visualización de Infraestructura",
       "InfraViewHint": "Elige cómo se verá la pestaña de estructuras en los asentamientos.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Abrir Editor",
       "GenreMenuHint": "Personaliza la lista de estructuras disponibles para Fantasía, Ciencia Ficción y Día Moderno.",
       "GenreMenuTitle": "Ajustes de Géneros y Categorías"
+    },
+
+    "Migration": {
+      "MenuName": "Migrar Facciones a Actores",
+      "MenuLabel": "Copiar Facciones",
+      "MenuHint": "Copia los objetos de Facción antiguos a Actores y los reemplaza automáticamente en los asentamientos conservando la influencia. Los objetos originales no se eliminan.",
+      "Title": "Migrar Facciones de Objetos a Actores",
+      "ConfirmText": "¿Copiar todos los objetos de Facción antiguos a Actores y reemplazarlos automáticamente en los asentamientos existentes conservando sus valores de influencia? Los objetos de Facción originales no serán eliminados.",
+      "RunButton": "Migrar",
+      "CancelButton": "Cancelar",
+      "Success": "¡Migración completada! Actores de Facción creados: {created}. Asentamientos actualizados: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Características",
       "SettlementGenre": "Género del Asentamiento:",
       "RequiredStructures": "Estructuras requeridas\n(Enlaces del árbol):",
+
+      "BannerMenu": {
+        "Replace": "Reemplazar imagen",
+        "ShowPlayers": "Mostrar a los jugadores"
+      },
       
       "Placeholders": {
         "SettlementName": "Nombre del Asentamiento",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Haz clic para cambiar la imagen",
+        "BannerMenuHint": "Click Izq - reemplazar imagen | Click Der - menú (mostrar a los jugadores)",
         "LockToggle": "Alternar bloqueo de edición",
         "RemoveFromCity": "Eliminar de la ciudad",
         "Remove": "Eliminar",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Desbloquea la hoja para añadir objetos.",
       "UnlockToEditInfra": "Desbloquea la hoja (icono de candado) para modificar la infraestructura.",
       "OrgAlreadyAdded": "La organización ya ha sido añadida.",
+      "FactionAlreadyAdded": "La facción ya ha sido añadida.",
       "NpcAlreadyAdded": "El personaje ya ha sido añadido.",
       "AlreadyAdded": "¡\"{name}\" ya está añadido!",
       "LevelTooHigh": "¡No se puede construir! El nivel del edificio ({itemLvl}) es superior al nivel de la ciudad ({cityLvl}).",

@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "特別な場所",
       "kexborn-world-manager.settlement": "居住地",
-      "kexborn-world-manager.organization": "組織"
+      "kexborn-world-manager.organization": "組織",
+      "kexborn-world-manager.faction": "派閥"
     },
     "Item": {
-      "kexborn-world-manager.faction": "派閥",
+      "kexborn-world-manager.faction": "派閥（非推奨）",
       "kexborn-world-manager.city-structure": "都市の施設",
       "kexborn-world-manager.organization-feature": "組織の特徴"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "テーマ",
       "ThemeHint": "シートの視覚スタイルを選択します（全プレイヤーに適用されます）。",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
-      "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeDND": "クラシック（ライト）",
+      "ThemeDNDDark": "クラシック（ダーク）",
+      "ThemeDark": "ダークファンタジー",
+      "ThemeScifiLightBlue": "Sci-Fi ライトブルー",
+      "ThemeScifiDarkBlue": "Sci-Fi ダークブルー",
+      "ThemeScifiRed": "Sci-Fi レッド",
+      "ThemeScifiGreen": "Sci-Fi グリーン",
+      "ThemeScifiOrange": "Sci-Fi オレンジ",
+      "ThemeScifiViolet": "Sci-Fi バイオレット",
+      "ThemeScifiGrey": "Sci-Fi グレー",
+      "ThemeUniversal": "ユニバーサル（ライト）",
+      "ThemeUniversalDark": "ユニバーサル（ダーク）",
       
       "InfraViewName": "インフラの表示",
       "InfraViewHint": "居住地の施設タブの表示方法を選択します。",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "エディタを開く",
       "GenreMenuHint": "ファンタジー、SF、現代で利用可能な施設のリストをカスタマイズします。",
       "GenreMenuTitle": "ジャンルとカテゴリの設定"
+    },
+
+    "Migration": {
+      "MenuName": "派閥をアクターへ移行",
+      "MenuLabel": "派閥をコピー",
+      "MenuHint": "古い派閥アイテムをアクターにコピーし、影響力を維持したまま居住地内で自動的に置き換えます。元のアイテムは削除されません。",
+      "Title": "派閥をアイテムからアクターへ移行",
+      "ConfirmText": "すべての古い派閥アイテムをアクターにコピーし、影響力の値を維持したまま既存の居住地内で自動的に置き換えますか？元の派閥アイテムは削除されません。",
+      "RunButton": "移行する",
+      "CancelButton": "キャンセル",
+      "Success": "移行が完了しました！作成された派閥アクター：{created}。更新された居住地：{settlements}。"
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "特徴",
       "SettlementGenre": "居住地のジャンル：",
       "RequiredStructures": "必要な施設\n（ツリーリンク）：",
+
+      "BannerMenu": {
+        "Replace": "画像を変更",
+        "ShowPlayers": "プレイヤーに表示"
+      },
       
       "Placeholders": {
         "SettlementName": "居住地の名前",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "クリックして画像を変更",
+        "BannerMenuHint": "左クリック - 画像を変更 | 右クリック - メニュー（プレイヤーに表示）",
         "LockToggle": "編集ロックを切り替え",
         "RemoveFromCity": "都市から削除",
         "Remove": "削除",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "オブジェクトを追加するにはシートのロックを解除してください。",
       "UnlockToEditInfra": "インフラを変更するにはシートのロック（南京錠アイコン）を解除してください。",
       "OrgAlreadyAdded": "組織はすでに追加されています。",
+      "FactionAlreadyAdded": "派閥はすでに追加されています。",
       "NpcAlreadyAdded": "キャラクターはすでに追加されています。",
       "AlreadyAdded": "「{name}」はすでに追加されています！",
       "LevelTooHigh": "建設できません！建物のレベル（{itemLvl}）が都市のレベル（{cityLvl}）より高いです。",

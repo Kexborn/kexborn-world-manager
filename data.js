@@ -20,6 +20,10 @@ export class SettlementData extends foundry.abstract.TypeDataModel {
       level: new NumberField({ initial: 1, min: 1, max: 5, integer: true }),
       genre: new StringField({ initial: "fantasy" }),      
       organizations: new ArrayField(new StringField()), 
+      factions: new ArrayField(new SchemaField({
+        uuid: new StringField({ initial: "" }),
+        influence: new NumberField({ initial: 0, min: 0, max: 10, integer: true })
+      })),
       npcs: new ArrayField(new StringField()), 
       attributes: new SchemaField({
         hp: new SchemaField({ value: new NumberField({ initial: 1, integer: true }), max: new NumberField({ initial: 1, integer: true }) })
@@ -60,6 +64,18 @@ export class OrganizationData extends foundry.abstract.TypeDataModel {
   }
 }
 
+export class FactionActorData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      description: new HTMLField({ initial: "" }),
+      npcs: new ArrayField(new StringField()),
+      attributes: new SchemaField({
+        hp: new SchemaField({ value: new NumberField({ initial: 1, integer: true }), max: new NumberField({ initial: 1, integer: true }) })
+      })
+    };
+  }
+}
+
 export class OrganizationFeatureData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return { description: new HTMLField({ initial: "" }) };
@@ -92,7 +108,7 @@ export class CityStructureData extends foundry.abstract.TypeDataModel {
                 health: new NumberField({ initial: 0 }), 
                 science: new NumberField({ initial: 0 })
             }),
-            prerequisites: new ArrayField(new StringField()) 
+            prerequisites: new ArrayField(new StringField(), {initial: ["", "", ""]}) 
         };
     }
 }

@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Особое место",
       "kexborn-world-manager.settlement": "Поселение",
-      "kexborn-world-manager.organization": "Организация"
+      "kexborn-world-manager.organization": "Организация",
+      "kexborn-world-manager.faction": "Фракция"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Фракция",
+      "kexborn-world-manager.faction": "Фракция-устарело",
       "kexborn-world-manager.city-structure": "Городское сооружение",
       "kexborn-world-manager.organization-feature": "Особенность организации"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Тема оформления",
       "ThemeHint": "Выберите визуальный стиль для листов (настройка применится для всех игроков).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
-      "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeDND": "Классика (Светлая)",
+      "ThemeDNDDark": "Классика (Темная)",
+      "ThemeDark": "Темное фэнтези",
+      "ThemeScifiLightBlue": "Sci-Fi Light blue",
+      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
+      "ThemeScifiRed": "Sci-Fi Red",
+      "ThemeScifiGreen": "Sci-Fi Green",
+      "ThemeScifiOrange": "Sci-Fi Orange",
+      "ThemeScifiViolet": "Sci-Fi Violet",
+      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeUniversal": "Универсальная (Светлая)",
+      "ThemeUniversalDark": "Универсальная (Темная)",
       
       "InfraViewName": "Отображение инфраструктуры",
       "InfraViewHint": "Выберите, как будет выглядеть вкладка сооружений в поселениях.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Открыть редактор",
       "GenreMenuHint": "Настройте список доступных сооружений для Фентези, Космоса и Наших дней.",
       "GenreMenuTitle": "Настройка жанров и категорий"
+    },
+
+    "Migration": {
+      "MenuName": "Перенос фракций в Актеры",
+      "MenuLabel": "Копировать фракции",
+      "MenuHint": "Копирует старые фракции из Предметов в Актеры и автоматически заменяет их в городах с сохранением влияния. Исходные предметы не удаляются.",
+      "Title": "Перенос фракций из Предметов в Актеры",
+      "ConfirmText": "Скопировать все фракции из Предметов в Актеры и автоматически заменить их в существующих поселениях с сохранением показателя влияния? Исходные предметы-фракции не будут удалены.",
+      "RunButton": "Перенести",
+      "CancelButton": "Отмена",
+      "Success": "Перенос завершён! Создано актеров-фракций: {created}. Обновлено поселений: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Особенности",
       "SettlementGenre": "Жанр поселения:",
       "RequiredStructures": "Требуемые сооружения\n(Связи для дерева):",
+
+      "BannerMenu": {
+        "Replace": "Заменить изображение",
+        "ShowPlayers": "Показать игрокам"
+      },
       
       "Placeholders": {
         "SettlementName": "Название поселения",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Нажмите, чтобы изменить картинку",
+        "BannerMenuHint": "ЛКМ — заменить изображение | ПКМ — меню (показать игрокам)",
         "LockToggle": "Блокировка редактирования",
         "RemoveFromCity": "Удалить из города",
         "Remove": "Удалить",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Разблокируйте лист, чтобы добавить объекты.",
       "UnlockToEditInfra": "Разблокируйте лист (иконка замка), чтобы изменять инфраструктуру.",
       "OrgAlreadyAdded": "Организация уже добавлена.",
+      "FactionAlreadyAdded": "Фракция уже добавлена.",
       "NpcAlreadyAdded": "Персонаж уже добавлен.",
       "AlreadyAdded": "\"{name}\" уже добавлено!",
       "LevelTooHigh": "Невозможно построить! Уровень здания ({itemLvl}) выше уровня города ({cityLvl}).",

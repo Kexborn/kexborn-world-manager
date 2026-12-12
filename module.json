@@ -2,12 +2,7 @@
   "id": "kexborn-world-manager",
   "title": "Kexborn.mod - Менеджер Мира",
   "description": "<p>Добавляет кастомные листы городов, фракций и сооружений</p>",
-  "version": "1.0.1",
-  
-  "url": "https://github.com/Kexborn/kexborn-world-manager",
-  "manifest": "https://github.com/Kexborn/kexborn-world-manager/releases/latest/download/module.json",
-  "download": "https://github.com/Kexborn/kexborn-world-manager/releases/download/v1.0.1/kexborn-world-manager.zip",  
-
+  "version": "1.0.2",
   "authors": [
     {
       "name": "Kexborn",
@@ -15,7 +10,6 @@
       "flags": {}
     }
   ],
-
   "compatibility": {
     "minimum": "12",
     "verified": "14.367"
@@ -24,7 +18,9 @@
     "main.js"
   ],
   "styles": [
-    "kexborn.css"
+    {
+      "src": "kexborn.css"
+    }
   ],
   "languages": [
     { "lang": "ru", "name": "Русский", "path": "lang/ru.json", "flags": {} },
@@ -34,7 +30,8 @@
     "Actor": {
       "settlement": {},
       "organization": {},
-      "special-place": {}
+      "special-place": {},
+      "faction": {}
     },
     "Item": {
       "faction": {},
@@ -42,5 +39,8 @@
       "organization-feature": {}
     }
   },
+  "url": "https://github.com/Kexborn/kexborn-world-manager",
+  "manifest": "https://github.com/Kexborn/kexborn-world-manager/releases/latest/download/module.json",
+  "download": "https://github.com/Kexborn/kexborn-world-manager/releases/download/v1.0.2/kexborn-world-manager.zip",
   "flags": {}
 }

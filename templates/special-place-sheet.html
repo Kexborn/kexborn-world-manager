@@ -3,7 +3,7 @@
         <div style="display: flex; flex-direction: row; align-items: center; border-bottom: 2px solid; padding-bottom: 5px; margin-bottom: 15px; width: 100%;">
             <input name="name" type="text" value="{{docName}}" placeholder="{{localize 'KEXBORN.UI.Placeholders.SpecialPlaceName'}}" style="width: 100%; font-size: 32px; background: transparent; border: none; padding: 0; margin: 0; min-width: 0;"/>
         </div>
-        <img src="{{#if system.banner}}{{system.banner}}{{else}}icons/svg/mountain.svg{{/if}}" data-edit="system.banner" style="width: 100%; height: 200px; object-fit: cover; border: 2px solid; border-radius: 5px; cursor: pointer; display: block; background: var(--kbm-panel);" title="{{localize 'KEXBORN.UI.Tooltips.ChangeBanner'}}"/>
+        <img class="kbm-banner-img" src="{{#if system.banner}}{{system.banner}}{{else}}icons/svg/mountain.svg{{/if}}" data-edit="system.banner" style="width: 100%; height: 200px; object-fit: cover; border: 2px solid; border-radius: 5px; cursor: pointer; display: block; background: var(--kbm-panel);" title="{{localize 'KEXBORN.UI.Tooltips.BannerMenuHint'}}"/>
     </header>
     <section class="sheet-body" style="flex: 1; overflow-y: auto; padding-right: 5px;">
         <h2 style="border-bottom: 1px solid; margin-bottom: 15px; text-transform: uppercase;">{{localize 'KEXBORN.Tabs.Description'}}</h2>

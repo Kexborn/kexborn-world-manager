@@ -1,5 +1,5 @@
-import { SpecialPlaceData, SettlementData, FactionData, OrganizationData, CityStructureData, OrganizationFeatureData } from "./data.js";
-import { SettlementSheet, FactionSheet, OrganizationSheet, CityStructureSheet, OrganizationFeatureSheet, SpecialPlaceSheet } from "./sheets.js";
+import { SpecialPlaceData, SettlementData, FactionData, FactionActorData, OrganizationData, CityStructureData, OrganizationFeatureData } from "./data.js";
+import { SettlementSheet, FactionSheet, FactionActorSheet, OrganizationSheet, CityStructureSheet, OrganizationFeatureSheet, SpecialPlaceSheet } from "./sheets.js";
 
 // --- БАЗА ЖАНРОВ ПО УМОЛЧАНИЮ ---
 function getDefaultGenres() {
@@ -43,6 +43,126 @@ function getDefaultGenres() {
             }
         }
     };
+}
+
+// --- МИГРАЦИЯ ФРАКЦИЙ ИЗ ПРЕДМЕТОВ В АКТЕРЫ ---
+async function migrateFactionsToActors() {
+    if (!game.user.isGM) return;
+
+    const existingBySourceId = new Map();
+    const existingByName = new Map();
+
+    for (const actor of game.actors.filter(a => a.type === "kexborn-world-manager.faction")) {
+        const srcId = actor.getFlag("kexborn-world-manager", "migratedFromItemId");
+        if (srcId) existingBySourceId.set(srcId, actor);
+        existingByName.set(actor.name.trim().toLowerCase(), actor);
+    }
+
+    let createdCount = 0;
+    let updatedSettlements = 0;
+
+    const findOrCreateFactionActor = async (item) => {
+        if (existingBySourceId.has(item.id)) return existingBySourceId.get(item.id);
+        const normName = item.name.trim().toLowerCase();
+        if (existingByName.has(normName)) return existingByName.get(normName);
+
+        const created = await Actor.create({
+            name: item.name,
+            type: "kexborn-world-manager.faction",
+            img: item.img,
+            system: {
+                description: item.system.description || "",
+                npcs: foundry.utils.deepClone(item.system.npcs || [])
+            },
+            ownership: foundry.utils.deepClone(item.ownership || {}),
+            flags: {
+                "kexborn-world-manager": { migratedFromItemId: item.id }
+            }
+        });
+
+        if (created) {
+            createdCount++;
+            existingBySourceId.set(item.id, created);
+            existingByName.set(normName, created);
+        }
+        return created;
+    };
+
+    // 1. Копируем все фракции из боковой панели Предметов в Актеры (исходные предметы не трогаем)
+    const worldFactionItems = game.items.filter(i => i.type === "kexborn-world-manager.faction");
+    for (const item of worldFactionItems) {
+        await findOrCreateFactionActor(item);
+    }
+
+    // 2. Автоматически заменяем встроенные фракции-предметы внутри поселений на новых Актеров с сохранением влияния
+    const settlements = game.actors.filter(a => a.type === "kexborn-world-manager.settlement");
+    for (const settlement of settlements) {
+        const legacyItems = settlement.items
+            .filter(i => i.type === "kexborn-world-manager.faction")
+            .sort((a, b) => (a.sort || 0) - (b.sort || 0));
+
+        if (!legacyItems.length) continue;
+
+        const currentFactions = foundry.utils.deepClone(settlement.system.factions || []);
+        const idsToRemove = [];
+
+        for (const embItem of legacyItems) {
+            const factionActor = await findOrCreateFactionActor(embItem);
+            if (!factionActor) continue;
+
+            const inf = Math.max(0, Math.min(10, Number(embItem.system.influence) || 0));
+            if (!currentFactions.some(f => f.uuid === factionActor.uuid)) {
+                currentFactions.push({ uuid: factionActor.uuid, influence: inf });
+            }
+            idsToRemove.push(embItem.id);
+        }
+
+        if (idsToRemove.length > 0) {
+            await settlement.update({ "system.factions": currentFactions });
+            await settlement.deleteEmbeddedDocuments("Item", idsToRemove);
+            updatedSettlements++;
+        }
+    }
+
+    Object.values(ui.windows).forEach(app => {
+        if (app.actor && app.actor.type === "kexborn-world-manager.settlement") app.render(false);
+    });
+
+    ui.notifications.info(game.i18n.format("KEXBORN.Migration.Success", {
+        created: createdCount,
+        settlements: updatedSettlements
+    }));
+}
+
+// --- ОКНО ПОДТВЕРЖДЕНИЯ МИГРАЦИИ (ИЗ НАСТРОЕК) ---
+class FactionMigrationApp extends FormApplication {
+    render() {
+        const title = game.i18n.localize("KEXBORN.Migration.Title");
+        const content = `<p>${game.i18n.localize("KEXBORN.Migration.ConfirmText")}</p>`;
+        const DialogV2 = foundry.applications?.api?.DialogV2;
+
+        if (DialogV2) {
+            DialogV2.confirm({
+                window: { title },
+                content,
+                yes: {
+                    label: game.i18n.localize("KEXBORN.Migration.RunButton"),
+                    callback: () => migrateFactionsToActors()
+                },
+                no: {
+                    label: game.i18n.localize("KEXBORN.Migration.CancelButton")
+                },
+                rejectClose: false
+            });
+        } else {
+            Dialog.confirm({
+                title,
+                content,
+                yes: () => migrateFactionsToActors()
+            });
+        }
+        return this;
+    }
 }
 
 // --- КЛАСС ОКНА НАСТРОЕК ЖАНРОВ ---
@@ -130,7 +250,7 @@ class GenreSettingsApp extends FormApplication {
 }
 
 Hooks.once("init", function() {
-    console.log("Kexborn World Manager | Инициализация для Foundry v14...");
+    console.log("Kexborn World Manager | Инициализация v1.0.2 для Foundry v14...");
 
     game.settings.register("kexborn-world-manager", "theme", {
         name: "KEXBORN.Settings.ThemeName",
@@ -179,6 +299,7 @@ Hooks.once("init", function() {
     CONFIG.Actor.dataModels["kexborn-world-manager.special-place"] = SpecialPlaceData;
     CONFIG.Actor.dataModels["kexborn-world-manager.settlement"] = SettlementData;
     CONFIG.Actor.dataModels["kexborn-world-manager.organization"] = OrganizationData;
+    CONFIG.Actor.dataModels["kexborn-world-manager.faction"] = FactionActorData;
 
     CONFIG.Item.dataModels["kexborn-world-manager.faction"] = FactionData;
     CONFIG.Item.dataModels["kexborn-world-manager.city-structure"] = CityStructureData;
@@ -189,6 +310,7 @@ Hooks.once("init", function() {
     DocSheetConfig.registerSheet(Actor, "kexborn-world-manager", SettlementSheet, { types: ["kexborn-world-manager.settlement"], makeDefault: true });
     DocSheetConfig.registerSheet(Actor, "kexborn-world-manager", OrganizationSheet, { types: ["kexborn-world-manager.organization"], makeDefault: true });
     DocSheetConfig.registerSheet(Actor, "kexborn-world-manager", SpecialPlaceSheet, { types: ["kexborn-world-manager.special-place"], makeDefault: true });
+    DocSheetConfig.registerSheet(Actor, "kexborn-world-manager", FactionActorSheet, { types: ["kexborn-world-manager.faction"], makeDefault: true });
     
     DocSheetConfig.registerSheet(Item, "kexborn-world-manager", FactionSheet, { types: ["kexborn-world-manager.faction"], makeDefault: true });
     DocSheetConfig.registerSheet(Item, "kexborn-world-manager", CityStructureSheet, { types: ["kexborn-world-manager.city-structure"], makeDefault: true });
@@ -232,18 +354,37 @@ Hooks.once("init", function() {
         restricted: true 
     });
 
+    game.settings.registerMenu("kexborn-world-manager", "migrateFactionsMenu", {
+        name: "KEXBORN.Migration.MenuName",
+        label: "KEXBORN.Migration.MenuLabel",
+        hint: "KEXBORN.Migration.MenuHint",
+        icon: "fas fa-exchange-alt",
+        type: FactionMigrationApp,
+        restricted: true
+    });
+
     game.settings.register("kexborn-world-manager", "genresData", {
         scope: "world", config: false, type: Object, default: getDefaultGenres()
     });
 });
 
-Hooks.on("updateActor", (actor, changes, options, userId) => {
-    if (actor.type !== "kexborn-world-manager.organization") return;
-    
-    Object.values(ui.windows).forEach(app => {
-        if (app.actor && app.actor.type === "kexborn-world-manager.settlement") {
-            const orgs = app.actor.system.organizations || [];
-            if (orgs.includes(actor.uuid)) app.render(false); 
-        }
-    });
-});
+function refreshLinkedSettlements(actor) {
+    if (actor.type === "kexborn-world-manager.organization") {
+        Object.values(ui.windows).forEach(app => {
+            if (app.actor && app.actor.type === "kexborn-world-manager.settlement") {
+                const orgs = app.actor.system.organizations || [];
+                if (orgs.includes(actor.uuid)) app.render(false); 
+            }
+        });
+    } else if (actor.type === "kexborn-world-manager.faction") {
+        Object.values(ui.windows).forEach(app => {
+            if (app.actor && app.actor.type === "kexborn-world-manager.settlement") {
+                const factions = app.actor.system.factions || [];
+                if (factions.some(f => f.uuid === actor.uuid)) app.render(false);
+            }
+        });
+    }
+}
+
+Hooks.on("updateActor", (actor) => refreshLinkedSettlements(actor));
+Hooks.on("deleteActor", (actor) => refreshLinkedSettlements(actor));

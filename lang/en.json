@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Special Place",
       "kexborn-world-manager.settlement": "Settlement",
-      "kexborn-world-manager.organization": "Organization"
+      "kexborn-world-manager.organization": "Organization",
+      "kexborn-world-manager.faction": "Faction"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Faction",
+      "kexborn-world-manager.faction": "Faction (Deprecated)",
       "kexborn-world-manager.city-structure": "City Structure",
       "kexborn-world-manager.organization-feature": "Organization Feature"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Theme",
       "ThemeHint": "Select the visual style for the sheets (applies to all players).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
+      "ThemeDND": "Classic (Light)",
+      "ThemeDNDDark": "Classic (Dark)",
       "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeScifiLightBlue": "Sci-Fi Light blue",
+      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
+      "ThemeScifiRed": "Sci-Fi Red",
+      "ThemeScifiGreen": "Sci-Fi Green",
+      "ThemeScifiOrange": "Sci-Fi Orange",
+      "ThemeScifiViolet": "Sci-Fi Violet",
+      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeUniversal": "Universal (Light)",
+      "ThemeUniversalDark": "Universal (Dark)",
       
       "InfraViewName": "Infrastructure Display",
       "InfraViewHint": "Choose how the structures tab will look in settlements.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Open Editor",
       "GenreMenuHint": "Customize the list of available structures for Fantasy, Sci-Fi, and Modern Day.",
       "GenreMenuTitle": "Genres and Categories Settings"
+    },
+
+    "Migration": {
+      "MenuName": "Migrate Factions to Actors",
+      "MenuLabel": "Copy Factions",
+      "MenuHint": "Copies legacy Faction Items into Actors and automatically replaces them inside settlements while preserving influence. Original Items are kept untouched.",
+      "Title": "Migrate Factions from Items to Actors",
+      "ConfirmText": "Copy all legacy Faction Items to Actors and automatically replace them inside existing settlements while keeping their influence values? Original Faction Items will not be deleted.",
+      "RunButton": "Migrate",
+      "CancelButton": "Cancel",
+      "Success": "Migration complete! Faction Actors created: {created}. Settlements updated: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Features",
       "SettlementGenre": "Settlement Genre:",
       "RequiredStructures": "Required structures\n(Tree links):",
+
+      "BannerMenu": {
+        "Replace": "Replace Image",
+        "ShowPlayers": "Show to Players"
+      },
       
       "Placeholders": {
         "SettlementName": "Settlement Name",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Click to change image",
+        "BannerMenuHint": "LMB - replace image | RMB - menu (show to players)",
         "LockToggle": "Toggle edit lock",
         "RemoveFromCity": "Remove from city",
         "Remove": "Remove",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Unlock the sheet to add objects.",
       "UnlockToEditInfra": "Unlock the sheet (lock icon) to modify infrastructure.",
       "OrgAlreadyAdded": "Organization has already been added.",
+      "FactionAlreadyAdded": "Faction has already been added.",
       "NpcAlreadyAdded": "Character has already been added.",
       "AlreadyAdded": "\"{name}\" is already added!",
       "LevelTooHigh": "Cannot build! Building level ({itemLvl}) is higher than the city level ({cityLvl}).",

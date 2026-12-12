@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "特殊地点",
       "kexborn-world-manager.settlement": "定居点",
-      "kexborn-world-manager.organization": "组织"
+      "kexborn-world-manager.organization": "组织",
+      "kexborn-world-manager.faction": "派系"
     },
     "Item": {
-      "kexborn-world-manager.faction": "派系",
+      "kexborn-world-manager.faction": "派系（已弃用）",
       "kexborn-world-manager.city-structure": "城市建筑",
       "kexborn-world-manager.organization-feature": "组织特征"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "主题",
       "ThemeHint": "选择角色卡的视觉风格（适用于所有玩家）。",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
-      "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeDND": "经典（明亮）",
+      "ThemeDNDDark": "经典（黑暗）",
+      "ThemeDark": "黑暗奇幻",
+      "ThemeScifiLightBlue": "科幻 浅蓝",
+      "ThemeScifiDarkBlue": "科幻 深蓝",
+      "ThemeScifiRed": "科幻 红色",
+      "ThemeScifiGreen": "科幻 绿色",
+      "ThemeScifiOrange": "科幻 橙色",
+      "ThemeScifiViolet": "科幻 紫色",
+      "ThemeScifiGrey": "科幻 灰色",
+      "ThemeUniversal": "通用（明亮）",
+      "ThemeUniversalDark": "通用（黑暗）",
       
       "InfraViewName": "基础设施显示",
       "InfraViewHint": "选择定居点中建筑选项卡的显示方式。",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "打开编辑器",
       "GenreMenuHint": "自定义奇幻、科幻和现代可用建筑的列表。",
       "GenreMenuTitle": "题材和类别设置"
+    },
+
+    "Migration": {
+      "MenuName": "将派系迁移至角色",
+      "MenuLabel": "复制派系",
+      "MenuHint": "将旧版派系物品复制到角色中，并在保留影响力的情况下自动替换定居点中的派系。原始物品不会被删除。",
+      "Title": "将派系从物品迁移至角色",
+      "ConfirmText": "是否将所有旧版派系物品复制到角色中，并在保留影响力数值的情况下自动替换现有定居点中的派系？原始派系物品不会被删除。",
+      "RunButton": "迁移",
+      "CancelButton": "取消",
+      "Success": "迁移完成！已创建派系角色：{created}。已更新定居点：{settlements}。"
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "特征",
       "SettlementGenre": "定居点题材：",
       "RequiredStructures": "所需建筑\n（树状链接）：",
+
+      "BannerMenu": {
+        "Replace": "更换图片",
+        "ShowPlayers": "向玩家展示"
+      },
       
       "Placeholders": {
         "SettlementName": "定居点名称",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "点击更改图片",
+        "BannerMenuHint": "左键 - 更换图片 | 右键 - 菜单（向玩家展示）",
         "LockToggle": "切换编辑锁定",
         "RemoveFromCity": "从城市中移除",
         "Remove": "移除",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "解锁角色卡以添加对象。",
       "UnlockToEditInfra": "解锁角色卡（锁形图标）以修改基础设施。",
       "OrgAlreadyAdded": "该组织已被添加。",
+      "FactionAlreadyAdded": "该派系已被添加。",
       "NpcAlreadyAdded": "该角色已被添加。",
       "AlreadyAdded": "“{name}”已添加！",
       "LevelTooHigh": "无法建造！建筑等级（{itemLvl}）高于城市等级（{cityLvl}）。",

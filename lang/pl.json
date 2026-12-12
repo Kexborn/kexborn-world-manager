@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Szczególne miejsce",
       "kexborn-world-manager.settlement": "Osada",
-      "kexborn-world-manager.organization": "Organizacja"
+      "kexborn-world-manager.organization": "Organizacja",
+      "kexborn-world-manager.faction": "Frakcja"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Frakcja",
+      "kexborn-world-manager.faction": "Frakcja (Przestarzałe)",
       "kexborn-world-manager.city-structure": "Struktura miasta",
       "kexborn-world-manager.organization-feature": "Cecha organizacji"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Motyw",
       "ThemeHint": "Wybierz styl wizualny dla kart (dotyczy wszystkich graczy).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
+      "ThemeDND": "Klasyczny (Jasny)",
+      "ThemeDNDDark": "Klasyczny (Ciemny)",
       "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeScifiLightBlue": "Sci-Fi Jasnoniebieski",
+      "ThemeScifiDarkBlue": "Sci-Fi Ciemnoniebieski",
+      "ThemeScifiRed": "Sci-Fi Czerwony",
+      "ThemeScifiGreen": "Sci-Fi Zielony",
+      "ThemeScifiOrange": "Sci-Fi Pomarańczowy",
+      "ThemeScifiViolet": "Sci-Fi Fioletowy",
+      "ThemeScifiGrey": "Sci-Fi Szary",
+      "ThemeUniversal": "Uniwersalny (Jasny)",
+      "ThemeUniversalDark": "Uniwersalny (Ciemny)",
       
       "InfraViewName": "Wyświetlanie infrastruktury",
       "InfraViewHint": "Wybierz, jak będzie wyglądać zakładka struktur w osadach.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Otwórz edytor",
       "GenreMenuHint": "Dostosuj listę dostępnych struktur dla Fantasy, Sci-Fi i Czasów współczesnych.",
       "GenreMenuTitle": "Ustawienia gatunków i kategorii"
+    },
+
+    "Migration": {
+      "MenuName": "Migruj Frakcje do Aktorów",
+      "MenuLabel": "Kopiuj Frakcje",
+      "MenuHint": "Kopiuje stare przedmioty Frakcji do Aktorów i automatycznie zastępuje je w osadach z zachowaniem wpływów. Oryginalne przedmioty nie są usuwane.",
+      "Title": "Migracja Frakcji z Przedmiotów do Aktorów",
+      "ConfirmText": "Skopiować wszystkie stare przedmioty Frakcji do Aktorów i automatycznie zastąpić je w istniejących osadach z zachowaniem wartości wpływów? Oryginalne przedmioty Frakcji nie zostaną usunięte.",
+      "RunButton": "Migruj",
+      "CancelButton": "Anuluj",
+      "Success": "Migracja zakończona! Utworzeni Aktorzy Frakcji: {created}. Zaktualizowane osady: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Cechy",
       "SettlementGenre": "Gatunek osady:",
       "RequiredStructures": "Wymagane struktury\n(Powiązania drzewa):",
+
+      "BannerMenu": {
+        "Replace": "Zmień obraz",
+        "ShowPlayers": "Pokaż graczom"
+      },
       
       "Placeholders": {
         "SettlementName": "Nazwa osady",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Kliknij, aby zmienić obraz",
+        "BannerMenuHint": "LPM - zmień obraz | PPM - menu (pokaż graczom)",
         "LockToggle": "Przełącz blokadę edycji",
         "RemoveFromCity": "Usuń z miasta",
         "Remove": "Usuń",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Odblokuj kartę, aby dodawać obiekty.",
       "UnlockToEditInfra": "Odblokuj kartę (ikona kłódki), aby modyfikować infrastrukturę.",
       "OrgAlreadyAdded": "Organizacja została już dodana.",
+      "FactionAlreadyAdded": "Frakcja została już dodana.",
       "NpcAlreadyAdded": "Postać została już dodana.",
       "AlreadyAdded": "\"{name}\" jest już dodane!",
       "LevelTooHigh": "Nie można zbudować! Poziom budynku ({itemLvl}) jest wyższy niż poziom miasta ({cityLvl}).",

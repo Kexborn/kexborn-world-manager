@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 
-                <img src="{{system.banner}}" data-edit="system.banner" style="width: 100%; height: 200px; object-fit: cover; border: 2px solid; border-radius: 5px; cursor: pointer; display: block;" title="{{localize 'KEXBORN.UI.Tooltips.ChangeBanner'}}"/>
+                <img class="kbm-banner-img" src="{{system.banner}}" data-edit="system.banner" style="width: 100%; height: 200px; object-fit: cover; border: 2px solid; border-radius: 5px; cursor: pointer; display: block;" title="{{localize 'KEXBORN.UI.Tooltips.BannerMenuHint'}}"/>
             </header>
             <nav class="sheet-tabs tabs settlement-sidebar" data-group="primary" style="flex: 0 0 50px; margin-left: 15px; margin-bottom: 0;">
                 <a class="item" data-tab="description" title="{{localize 'KEXBORN.Tabs.Description'}}"><i class="fas fa-book"></i></a>
@@ -160,18 +160,18 @@
                 <h2 style="border-bottom: 2px solid; margin-bottom: 15px; text-transform: uppercase;">{{localize 'KEXBORN.Tabs.Factions'}}</h2>
                 <ul class="item-list" style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
                     {{#each factions}}
-                    <li class="item flexrow" data-item-id="{{this.id}}" data-tooltip="{{this.tooltip}}" {{#unless ../isLocked}}draggable="true"{{/unless}} style="border: 2px solid; border-radius: 5px; padding: 10px; position: relative; align-items: stretch;">
+                    <li class="item flexrow influence-card faction-card" {{#if this.uuid}}data-uuid="{{this.uuid}}"{{else}}data-item-id="{{this.id}}"{{/if}} data-list-type="faction" {{#unless ../isLocked}}draggable="true"{{/unless}} style="border: 2px solid; border-radius: 5px; padding: 10px; position: relative; align-items: stretch;">
                         {{#unless ../isLocked}}
                         <div class="item-drag-handle" style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 1px 15px; border-radius: 10px; font-size: 12px; cursor: grab; z-index: 2; background: red;"><i class="fas fa-equals"></i></div>
-                        <a class="item-control item-delete" title="{{localize 'KEXBORN.UI.Tooltips.Remove'}}" style="position: absolute; top: 5px; right: 8px; font-size: 14px;"><i class="fas fa-trash"></i></a>
+                        <a class="item-control item-delete" title="{{localize 'KEXBORN.UI.Tooltips.RemoveFromCity'}}" style="position: absolute; top: 5px; right: 8px; font-size: 14px;"><i class="fas fa-trash"></i></a>
                         {{/unless}}
                         <img class="item-edit" src="{{this.img}}" style="flex: 0 0 70px; height: 70px; border: 3px solid; object-fit: cover; cursor: pointer;"/>
                         <div class="flexcol" style="flex: 1; padding-left: 15px; justify-content: space-between;">
                             <h3 class="item-edit" style="margin: 0; font-size: 26px; cursor: pointer; line-height: 1.1; padding-right: 15px;">{{this.name}}</h3>
                             <div class="flexrow" style="align-items: center; margin-bottom: 2px;">
                                 <label style="flex: 0 0 auto; margin-right: 10px; font-size: 13px;">{{localize 'KEXBORN.Stats.Influence'}}:</label>
-                                <input type="range" class="influence-slider" value="{{this.system.influence}}" min="0" max="10" style="flex: 1; cursor: pointer; border-radius: 5px; height: 6px;"/>
-                                <span style="flex: 0 0 20px; text-align: right; font-weight: bold; font-size: 18px;">{{this.system.influence}}</span>
+                                <input type="range" class="influence-slider" value="{{this.influence}}" min="0" max="10" style="flex: 1; cursor: pointer; border-radius: 5px; height: 6px;"/>
+                                <span class="influence-val" style="flex: 0 0 24px; text-align: right; font-weight: bold; font-size: 18px;">{{this.influence}}</span>
                             </div>
                         </div>
                     </li>
@@ -180,7 +180,7 @@
                 <h2 style="border-bottom: 2px solid; margin-bottom: 15px; text-transform: uppercase;">{{localize 'KEXBORN.Tabs.Organizations'}}</h2>
                 <ul class="item-list" style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     {{#each linkedOrganizations}}
-                    <li class="item flexrow" data-uuid="{{this.uuid}}" data-list-type="organization" data-tooltip="{{this.tooltip}}" style="border: 2px solid; border-radius: 5px; padding: 10px; position: relative; align-items: stretch;">
+                    <li class="item flexrow influence-card" data-uuid="{{this.uuid}}" data-list-type="organization" style="border: 2px solid; border-radius: 5px; padding: 10px; position: relative; align-items: stretch;">
                         {{#unless ../isLocked}}
                         <a class="item-control item-delete" title="{{localize 'KEXBORN.UI.Tooltips.RemoveFromCity'}}" style="position: absolute; top: -10px; right: -10px; padding: 3px 6px; border-radius: 50%; font-size: 12px; z-index: 10; background: red;"><i class="fas fa-times"></i></a>
                         {{/unless}}

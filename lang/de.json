@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Besonderer Ort",
       "kexborn-world-manager.settlement": "Siedlung",
-      "kexborn-world-manager.organization": "Organisation"
+      "kexborn-world-manager.organization": "Organisation",
+      "kexborn-world-manager.faction": "Fraktion"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Fraktion",
+      "kexborn-world-manager.faction": "Fraktion (Veraltet)",
       "kexborn-world-manager.city-structure": "Stadtstruktur",
       "kexborn-world-manager.organization-feature": "Organisationsmerkmal"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Design",
       "ThemeHint": "Wählen Sie den visuellen Stil für die Bögen (gilt für alle Spieler).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
+      "ThemeDND": "Klassisch (Hell)",
+      "ThemeDNDDark": "Klassisch (Dunkel)",
       "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeScifiLightBlue": "Sci-Fi Light blue",
+      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
+      "ThemeScifiRed": "Sci-Fi Red",
+      "ThemeScifiGreen": "Sci-Fi Green",
+      "ThemeScifiOrange": "Sci-Fi Orange",
+      "ThemeScifiViolet": "Sci-Fi Violet",
+      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeUniversal": "Universal (Hell)",
+      "ThemeUniversalDark": "Universal (Dunkel)",
       
       "InfraViewName": "Infrastruktur-Anzeige",
       "InfraViewHint": "Wählen Sie, wie der Struktur-Reiter in Siedlungen aussehen soll.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Editor öffnen",
       "GenreMenuHint": "Passen Sie die Liste der verfügbaren Strukturen für Fantasy, Sci-Fi und die moderne Zeit an.",
       "GenreMenuTitle": "Einstellungen für Genres und Kategorien"
+    },
+
+    "Migration": {
+      "MenuName": "Fraktionen zu Akteuren migrieren",
+      "MenuLabel": "Fraktionen kopieren",
+      "MenuHint": "Kopiert alte Fraktions-Gegenstände in Akteure und ersetzt sie automatisch in Siedlungen unter Beibehaltung des Einflusses. Die ursprünglichen Gegenstände bleiben erhalten.",
+      "Title": "Fraktionen von Gegenständen zu Akteuren migrieren",
+      "ConfirmText": "Alle alten Fraktions-Gegenstände in Akteure kopieren und sie automatisch in bestehenden Siedlungen unter Beibehaltung ihrer Einflusswerte ersetzen? Die ursprünglichen Fraktions-Gegenstände werden nicht gelöscht.",
+      "RunButton": "Migrieren",
+      "CancelButton": "Abbrechen",
+      "Success": "Migration abgeschlossen! Erstellte Fraktions-Akteure: {created}. Aktualisierte Siedlungen: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Merkmale",
       "SettlementGenre": "Siedlungsgenre:",
       "RequiredStructures": "Benötigte Strukturen\n(Baum-Verknüpfungen):",
+
+      "BannerMenu": {
+        "Replace": "Bild ersetzen",
+        "ShowPlayers": "Spielern zeigen"
+      },
       
       "Placeholders": {
         "SettlementName": "Name der Siedlung",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Klicken, um das Bild zu ändern",
+        "BannerMenuHint": "LMB - Bild ersetzen | RMB - Menü (Spielern zeigen)",
         "LockToggle": "Bearbeitungssperre umschalten",
         "RemoveFromCity": "Aus der Stadt entfernen",
         "Remove": "Entfernen",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Entsperren Sie den Bogen, um Objekte hinzuzufügen.",
       "UnlockToEditInfra": "Entsperren Sie den Bogen (Schloss-Symbol), um die Infrastruktur zu ändern.",
       "OrgAlreadyAdded": "Organisation wurde bereits hinzugefügt.",
+      "FactionAlreadyAdded": "Fraktion wurde bereits hinzugefügt.",
       "NpcAlreadyAdded": "Charakter wurde bereits hinzugefügt.",
       "AlreadyAdded": "\"{name}\" ist bereits hinzugefügt!",
       "LevelTooHigh": "Bauen nicht möglich! Das Gebäudelevel ({itemLvl}) ist höher als das Stadtlevel ({cityLvl}).",

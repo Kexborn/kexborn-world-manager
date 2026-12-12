@@ -18,6 +18,43 @@ const SafeEditor = {
     }
 };
 
+function bindBannerContextMenu(sheet, html, fallbackImg) {
+    const ContextMenuClass = foundry.applications?.ux?.ContextMenu?.implementation ?? ContextMenu;
+    const menuItems = [
+        {
+            name: game.i18n.localize("KEXBORN.UI.BannerMenu.Replace"),
+            icon: '<i class="fas fa-image"></i>',
+            condition: () => sheet.isEditable,
+            callback: () => {
+                const FilePickerClass = foundry.applications?.apps?.FilePicker?.implementation ?? FilePicker;
+                new FilePickerClass({
+                    type: "image",
+                    current: sheet.actor.system.banner || "",
+                    callback: path => sheet.actor.update({ "system.banner": path })
+                }).browse();
+            }
+        },
+        {
+            name: game.i18n.localize("KEXBORN.UI.BannerMenu.ShowPlayers"),
+            icon: '<i class="fas fa-eye"></i>',
+            condition: () => game.user.isGM,
+            callback: async () => {
+                const src = sheet.actor.system.banner || fallbackImg;
+                const ImagePopoutClass = foundry.applications?.apps?.ImagePopout ?? ImagePopout;
+                const ip = new ImagePopoutClass({
+                    src,
+                    uuid: sheet.actor.uuid,
+                    window: { title: sheet.actor.name }
+                });
+                await ip.render({ force: true });
+                if (typeof ip.shareImage === "function") ip.shareImage();
+            }
+        }
+    ];
+    const rootEl = html instanceof HTMLElement ? html : html[0];
+    new ContextMenuClass(rootEl, ".kbm-banner-img", menuItems, { jQuery: false, fixed: true });
+}
+
 export class SettlementSheet extends BaseActorSheet {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -67,7 +104,21 @@ export class SettlementSheet extends BaseActorSheet {
             context.infrastructure.push({ id: "special", label: game.i18n.localize("KEXBORN.Categories.Special"), items: [] });
         }
 
+        // Новые фракции-актёры (индивидуальное влияние для каждого города)
         context.factions = [];
+        for (let entry of (this.actor.system.factions || [])) {
+            const factionActor = fromUuidSync(entry.uuid);
+            if (factionActor) {
+                context.factions.push({
+                    uuid: factionActor.uuid,
+                    name: factionActor.name,
+                    img: factionActor.img,
+                    influence: Number(entry.influence) || 0,
+                    isLegacy: false
+                });
+            }
+        }
+
         context.levels = { "1": "1", "2": "2", "3": "3", "4": "4", "5": "5" };
         let computedStats = { army: 0, law: 0, culture: 0, wealth: 0, health: 0, science: 0 };
         const sortedItems = this.actor.items.contents.sort((a, b) => (a.sort || 0) - (b.sort || 0));
@@ -75,9 +126,14 @@ export class SettlementSheet extends BaseActorSheet {
 
         for (let item of sortedItems) {
             if (item.type === "kexborn-world-manager.faction") {
-                let desc = item.system.description || "";
-                let tooltip = `<div style='text-align:center; margin-bottom: 5px;'><b>${item.name}</b></div><hr><div style='font-size:12px; font-weight:normal; text-align:left; max-width: 300px; white-space: normal; margin: 5px 0;'>${desc}</div>`;
-                context.factions.push({ id: item.id, name: item.name, img: item.img, system: item.system, tooltip: tooltip });
+                // Поддержка ещё не мигрированных старых фракций-предметов
+                context.factions.push({
+                    id: item.id,
+                    name: item.name,
+                    img: item.img,
+                    influence: Number(item.system.influence) || 0,
+                    isLegacy: true
+                });
             } else if (item.type === "kexborn-world-manager.city-structure") {
                 builtItemNames.add(item.name);
                 
@@ -229,11 +285,22 @@ export class SettlementSheet extends BaseActorSheet {
             const orgActor = fromUuidSync(uuid);
             if (orgActor) {
                 let influence = Number(orgActor.system.influence) || 0;
-                let desc = orgActor.system.description || "";
-                let tooltip = `<div style='text-align:center; margin-bottom: 5px;'><b>${orgActor.name}</b></div><hr><div style='font-size:12px; font-weight:normal; text-align:left; max-width: 300px; white-space: normal; margin: 5px 0;'>${desc}</div>`;
-                context.linkedOrganizations.push({ uuid: orgActor.uuid, img: orgActor.img, name: orgActor.name, system: orgActor.system, tooltip: tooltip, influenceTokens: [{ value: 1, active: (influence >= 1) }, { value: 2, active: (influence >= 2) }, { value: 3, active: (influence >= 3) }, { value: 4, active: (influence >= 4) }, { value: 5, active: (influence >= 5) }] });
+                context.linkedOrganizations.push({
+                    uuid: orgActor.uuid,
+                    img: orgActor.img,
+                    name: orgActor.name,
+                    system: orgActor.system,
+                    influenceTokens: [
+                        { value: 1, active: (influence >= 1) },
+                        { value: 2, active: (influence >= 2) },
+                        { value: 3, active: (influence >= 3) },
+                        { value: 4, active: (influence >= 4) },
+                        { value: 5, active: (influence >= 5) }
+                    ]
+                });
             }
         }
+
         context.linkedNpcs = [];
         for (let uuid of (this.actor.system.npcs || [])) {
             const npcActor = fromUuidSync(uuid);
@@ -245,12 +312,40 @@ export class SettlementSheet extends BaseActorSheet {
     _canDragStart(selector) { if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return false; return super._canDragStart(selector); }
     _canDragDrop(selector) { if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return false; return super._canDragDrop(selector); }
 
+    _onDragStart(event) {
+        const li = event.currentTarget;
+        if (li?.dataset?.listType === "faction" && li?.dataset?.uuid) {
+            event.dataTransfer.setData("text/plain", JSON.stringify({
+                type: "kbm-reorder-faction",
+                uuid: li.dataset.uuid
+            }));
+            return;
+        }
+        return super._onDragStart(event);
+    }
+
     async _onDropActor(event, data) {
         if (!this.isEditable) return false;
         if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.UnlockToEdit"));
         const droppedActor = await fromUuid(data.uuid);
         if (!droppedActor) return false;
-        if (droppedActor.type === "kexborn-world-manager.organization") { const orgs = new Set(this.actor.system.organizations || []); if (orgs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.OrgAlreadyAdded")); orgs.add(droppedActor.uuid); await this.actor.update({"system.organizations": Array.from(orgs)}); } else if (["npc", "character"].includes(droppedActor.type)) { const npcs = new Set(this.actor.system.npcs || []); if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded")); npcs.add(droppedActor.uuid); await this.actor.update({"system.npcs": Array.from(npcs)}); }
+
+        if (droppedActor.type === "kexborn-world-manager.organization") {
+            const orgs = new Set(this.actor.system.organizations || []);
+            if (orgs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.OrgAlreadyAdded"));
+            orgs.add(droppedActor.uuid);
+            await this.actor.update({ "system.organizations": Array.from(orgs) });
+        } else if (droppedActor.type === "kexborn-world-manager.faction") {
+            const factions = foundry.utils.deepClone(this.actor.system.factions || []);
+            if (factions.some(f => f.uuid === droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.FactionAlreadyAdded"));
+            factions.push({ uuid: droppedActor.uuid, influence: 0 });
+            await this.actor.update({ "system.factions": factions });
+        } else if (!droppedActor.type.startsWith("kexborn-world-manager.")) {
+            const npcs = new Set(this.actor.system.npcs || []);
+            if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded"));
+            npcs.add(droppedActor.uuid);
+            await this.actor.update({ "system.npcs": Array.from(npcs) });
+        }
     }
 
     async _onDropItem(event, data) {
@@ -259,34 +354,109 @@ export class SettlementSheet extends BaseActorSheet {
         const item = await Item.implementation.fromDropData(data);
         if (!item) return false;
         if (this.actor.uuid === item.parent?.uuid) return super._onDropItem(event, data);
-        
-        const allowedTypes = ["kexborn-world-manager.faction", "kexborn-world-manager.city-structure"];
-        if (!allowedTypes.includes(item.type)) {
-            ui.notifications.warn("В поселение можно добавлять только Фракции и Городские сооружения!");
-            return false;
-        }
-        
         if (this.actor.items.some(i => i.name === item.name && i.type === item.type)) return ui.notifications.warn(game.i18n.format("KEXBORN.Notifications.AlreadyAdded", { name: item.name }));
         if (item.type === "kexborn-world-manager.city-structure" && (item.system.level || 1) > (this.actor.system.level || 1)) return ui.notifications.error(game.i18n.format("KEXBORN.Notifications.LevelTooHigh", { itemLvl: item.system.level || 1, cityLvl: this.actor.system.level || 1 }));
         return super._onDropItem(event, data);
     }
 
+    async _openLinkedDoc(li) {
+        const uuid = li.attr("data-uuid");
+        const itemId = li.attr("data-item-id");
+        if (uuid) {
+            const doc = await fromUuid(uuid);
+            if (doc) doc.sheet.render(true);
+        } else if (itemId) {
+            const item = this.actor.items.get(itemId);
+            if (item) item.sheet.render(true);
+        }
+    }
+
     activateListeners(html) {
         super.activateListeners(html);
-        if (!this.isEditable) return;
 
-        html.find('.influence-slider').on('input change', async ev => {
+        // ПКМ-меню на картинке поселения (Заменить / Показать игрокам)
+        bindBannerContextMenu(this, html, "icons/svg/castle.svg");
+
+        // Открытие связанных документов доступно всем (даже при просмотре или заблокированном листе)
+        html.find('.item-edit').on('click', async ev => {
             ev.preventDefault();
+            ev.stopPropagation();
             const li = $(ev.currentTarget).closest(".item");
-            const itemId = li.attr("data-item-id");
-            const item = this.actor.items.get(itemId);
-            const newValue = parseInt(ev.target.value);
-            li.find('.influence-val').text(newValue);
-            if (ev.type === 'change' && item) await item.update({"system.influence": newValue});
+            await this._openLinkedDoc(li);
         });
 
-        html.find('.tree-node').on('contextmenu', async ev => { ev.preventDefault(); const worldItemId = $(ev.currentTarget).data("item-id"); const worldItem = game.items.get(worldItemId); if (worldItem) worldItem.sheet.render(true); });
-        
+        // Открытие карточки фракции/организации кликом ЛКМ по самой карточке на вкладке Влияние
+        html.find('.influence-card').on('click', async ev => {
+            if ($(ev.target).closest('a, input, button, select, .token-radio, .item-drag-handle').length) return;
+            ev.preventDefault();
+            await this._openLinkedDoc($(ev.currentTarget));
+        });
+
+        html.find('.tree-node').on('contextmenu', async ev => {
+            ev.preventDefault();
+            const worldItemId = $(ev.currentTarget).data("item-id");
+            const worldItem = game.items.get(worldItemId);
+            if (worldItem) worldItem.sheet.render(true);
+        });
+
+        if (!this.isEditable) return;
+
+        // Ползунок влияния фракции (индивидуальный для каждого города)
+        html.find('.influence-slider').on('input change', async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const li = $(ev.currentTarget).closest(".item");
+            const uuid = li.attr("data-uuid");
+            const itemId = li.attr("data-item-id");
+            const newValue = parseInt(ev.target.value) || 0;
+            li.find('.influence-val').text(newValue);
+
+            if (ev.type === 'change') {
+                if (uuid) {
+                    const factions = foundry.utils.deepClone(this.actor.system.factions || []);
+                    const target = factions.find(f => f.uuid === uuid);
+                    if (target) {
+                        target.influence = newValue;
+                        await this.actor.update({ "system.factions": factions });
+                    }
+                } else if (itemId) {
+                    const item = this.actor.items.get(itemId);
+                    if (item) await item.update({ "system.influence": newValue });
+                }
+            }
+        });
+
+        // Сортировка карточек актёров-фракций перетаскиванием (когда лист разблокирован)
+        html.find('.faction-card[data-uuid]').on('dragover', ev => {
+            if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return;
+            ev.preventDefault();
+        });
+        html.find('.faction-card[data-uuid]').on('drop', async ev => {
+            if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return;
+            let data;
+            try {
+                data = JSON.parse(ev.originalEvent.dataTransfer.getData("text/plain"));
+            } catch {
+                return;
+            }
+            if (data?.type !== "kbm-reorder-faction") return;
+
+            ev.preventDefault();
+            ev.stopPropagation();
+
+            const targetUuid = $(ev.currentTarget).attr("data-uuid");
+            if (!targetUuid || data.uuid === targetUuid) return;
+
+            const factions = foundry.utils.deepClone(this.actor.system.factions || []);
+            const fromIdx = factions.findIndex(f => f.uuid === data.uuid);
+            const toIdx = factions.findIndex(f => f.uuid === targetUuid);
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const [moved] = factions.splice(fromIdx, 1);
+            factions.splice(toIdx, 0, moved);
+            await this.actor.update({ "system.factions": factions });
+        });
+
         html.find('.tree-node').on('click', async ev => {
             ev.preventDefault();
             if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.UnlockToEditInfra"));
@@ -305,38 +475,332 @@ export class SettlementSheet extends BaseActorSheet {
             }
         });
 
-        html.find('.sheet-lock').on('click', async ev => { ev.preventDefault(); const isLocked = this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true; await this.actor.setFlag("kexborn-world-manager", "sheetLocked", !isLocked); });
-        html.find('.item-delete').on('click', async ev => { ev.preventDefault(); const li = $(ev.currentTarget).closest(".item"); const itemId = li.attr("data-item-id"); const uuid = li.attr("data-uuid"); const listType = li.attr("data-list-type"); if (listType === "organization") { const orgs = (this.actor.system.organizations || []).filter(id => id !== uuid); await this.actor.update({"system.organizations": orgs}); } else if (listType === "npc") { const npcs = (this.actor.system.npcs || []).filter(id => id !== uuid); await this.actor.update({"system.npcs": npcs}); } else if (itemId) { this.actor.deleteEmbeddedDocuments("Item", [itemId]); } });
-        html.find('.item-edit').on('click', async ev => { ev.preventDefault(); const li = $(ev.currentTarget).closest(".item"); const itemId = li.attr("data-item-id"); const uuid = li.attr("data-uuid"); if (uuid) { const doc = await fromUuid(uuid); if (doc) doc.sheet.render(true); } else if (itemId) { const item = this.actor.items.get(itemId); if (item) item.sheet.render(true); } });
-        
-        html.find('.org-token-radio').on('click', async ev => { ev.preventDefault(); ev.stopPropagation(); const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid"); const orgActor = await fromUuid(uuid); const newValue = parseInt($(ev.currentTarget).attr("data-value")); if (orgActor && !isNaN(newValue)) await orgActor.update({"system.influence": newValue}); });
-        html.find('.org-token-radio').on('contextmenu', async ev => { ev.preventDefault(); ev.stopPropagation(); const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid"); const orgActor = await fromUuid(uuid); if (orgActor) { let current = orgActor.system.influence || 0; let newVal = Math.max(0, current - 1); await orgActor.update({"system.influence": newVal}); } });
-        html.find('.org-stat-input').on('change', async ev => { ev.preventDefault(); const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid"); const orgActor = await fromUuid(uuid); const field = ev.target.name; const newValue = parseInt(ev.target.value) || 0; if (orgActor) await orgActor.update({[field]: newValue}); });
+        html.find('.sheet-lock').on('click', async ev => {
+            ev.preventDefault();
+            const isLocked = this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true;
+            await this.actor.setFlag("kexborn-world-manager", "sheetLocked", !isLocked);
+        });
+
+        html.find('.item-delete').on('click', async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const li = $(ev.currentTarget).closest(".item");
+            const itemId = li.attr("data-item-id");
+            const uuid = li.attr("data-uuid");
+            const listType = li.attr("data-list-type");
+            if (listType === "organization") {
+                const orgs = (this.actor.system.organizations || []).filter(id => id !== uuid);
+                await this.actor.update({ "system.organizations": orgs });
+            } else if (listType === "faction" && uuid) {
+                const factions = (this.actor.system.factions || []).filter(f => f.uuid !== uuid);
+                await this.actor.update({ "system.factions": factions });
+            } else if (listType === "npc") {
+                const npcs = (this.actor.system.npcs || []).filter(id => id !== uuid);
+                await this.actor.update({ "system.npcs": npcs });
+            } else if (itemId) {
+                await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
+            }
+        });
+
+        html.find('.org-token-radio').on('click', async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            const orgActor = await fromUuid(uuid);
+            const newValue = parseInt($(ev.currentTarget).attr("data-value"));
+            if (orgActor && !isNaN(newValue)) await orgActor.update({ "system.influence": newValue });
+        });
+
+        html.find('.org-token-radio').on('contextmenu', async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            const orgActor = await fromUuid(uuid);
+            if (orgActor) {
+                let current = orgActor.system.influence || 0;
+                let newVal = Math.max(0, current - 1);
+                await orgActor.update({ "system.influence": newVal });
+            }
+        });
+
+        html.find('.org-stat-input').on('change', async ev => {
+            ev.preventDefault();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            const orgActor = await fromUuid(uuid);
+            const field = ev.target.name;
+            const newValue = parseInt(ev.target.value) || 0;
+            if (orgActor) await orgActor.update({ [field]: newValue });
+        });
     }
 }
 
 export class OrganizationSheet extends BaseActorSheet {
-    static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions, { classes: ["sheet", "actor", "organization"], template: "modules/kexborn-world-manager/templates/organization-sheet.html", width: 550, height: 600, tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }], dragDrop: [{ dragSelector: ".item-list .item", dropSelector: ".sheet-body" }], scrollY: [".sheet-body"] }); }
-    async getData() { const context = await super.getData(); context.theme = game.settings.get("kexborn-world-manager", "theme"); context.system = this.actor.system; context.editable = this.isEditable; context.docName = this.actor.name; if (!context.system.stats) context.system.stats = { attack: 0, resources: 0, vitality: 0 }; context.enrichedDescription = await SafeEditor.enrichHTML(this.actor.system.description || "", { async: true }); context.orgFeatures = this.actor.items.filter(i => i.type === "kexborn-world-manager.organization-feature"); context.linkedNpcs = []; for (let uuid of (this.actor.system.npcs || [])) { const npcActor = fromUuidSync(uuid); if (npcActor) context.linkedNpcs.push({ uuid: npcActor.uuid, img: npcActor.img, name: npcActor.name }); } let influence = Number(context.system.influence) || 0; context.influenceTokens = [ { value: 1, active: (influence >= 1) }, { value: 2, active: (influence >= 2) }, { value: 3, active: (influence >= 3) }, { value: 4, active: (influence >= 4) }, { value: 5, active: (influence >= 5) } ]; return context; }
-    async _onDropActor(event, data) { if (!this.isEditable) return false; const droppedActor = await fromUuid(data.uuid); if (!droppedActor) return false; if (["npc", "character"].includes(droppedActor.type)) { const npcs = new Set(this.actor.system.npcs || []); if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded")); npcs.add(droppedActor.uuid); await this.actor.update({"system.npcs": Array.from(npcs)}); } }
-    async _onDropItem(event, data) { if (!this.isEditable) return false; const item = await Item.implementation.fromDropData(data); if (!item) return false; if (this.actor.uuid === item.parent?.uuid) return super._onDropItem(event, data); if (item.type !== "kexborn-world-manager.organization-feature") { return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.OnlyFeaturesAllowed")); } return super._onDropItem(event, data); }
-    activateListeners(html) { super.activateListeners(html); if (!this.isEditable) return; html.find('.token-radio').on('click', ev => { ev.preventDefault(); ev.stopPropagation(); const newValue = parseInt($(ev.currentTarget).attr("data-value")); if (!isNaN(newValue)) this.actor.update({"system.influence": newValue}); }); html.find('.token-radio').on('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); this.actor.update({"system.influence": 0}); }); html.find('.item-delete').on('click', async ev => { ev.preventDefault(); const li = $(ev.currentTarget).closest(".item"); const itemId = li.attr("data-item-id"); const uuid = li.attr("data-uuid"); const listType = li.attr("data-list-type"); if (listType === "npc") { const npcs = (this.actor.system.npcs || []).filter(id => id !== uuid); await this.actor.update({"system.npcs": npcs}); } else if (itemId) { this.actor.deleteEmbeddedDocuments("Item", [itemId]); } }); html.find('.item-edit').on('click', async ev => { ev.preventDefault(); const li = $(ev.currentTarget).closest(".item"); const itemId = li.attr("data-item-id"); const uuid = li.attr("data-uuid"); if (uuid) { const doc = await fromUuid(uuid); if (doc) doc.sheet.render(true); } else if (itemId) { const item = this.actor.items.get(itemId); if (item) item.sheet.render(true); } }); }
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "actor", "organization"],
+            template: "modules/kexborn-world-manager/templates/organization-sheet.html",
+            width: 550, height: 600,
+            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
+            dragDrop: [{ dragSelector: ".item-list .item", dropSelector: ".sheet-body" }],
+            scrollY: [".sheet-body"]
+        });
+    }
+
+    async getData() {
+        const context = await super.getData();
+        context.theme = game.settings.get("kexborn-world-manager", "theme");
+        context.system = this.actor.system;
+        context.editable = this.isEditable;
+        context.docName = this.actor.name;
+        if (!context.system.stats) context.system.stats = { attack: 0, resources: 0, vitality: 0 };
+        context.enrichedDescription = await SafeEditor.enrichHTML(this.actor.system.description || "", { async: true });
+        context.orgFeatures = this.actor.items.filter(i => i.type === "kexborn-world-manager.organization-feature");
+        context.linkedNpcs = [];
+        for (let uuid of (this.actor.system.npcs || [])) {
+            const npcActor = fromUuidSync(uuid);
+            if (npcActor) context.linkedNpcs.push({ uuid: npcActor.uuid, img: npcActor.img, name: npcActor.name });
+        }
+        let influence = Number(context.system.influence) || 0;
+        context.influenceTokens = [
+            { value: 1, active: (influence >= 1) },
+            { value: 2, active: (influence >= 2) },
+            { value: 3, active: (influence >= 3) },
+            { value: 4, active: (influence >= 4) },
+            { value: 5, active: (influence >= 5) }
+        ];
+        return context;
+    }
+
+    async _onDropActor(event, data) {
+        if (!this.isEditable) return false;
+        const droppedActor = await fromUuid(data.uuid);
+        if (!droppedActor) return false;
+        if (!droppedActor.type.startsWith("kexborn-world-manager.")) {
+            const npcs = new Set(this.actor.system.npcs || []);
+            if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded"));
+            npcs.add(droppedActor.uuid);
+            await this.actor.update({ "system.npcs": Array.from(npcs) });
+        }
+    }
+
+    async _onDropItem(event, data) {
+        if (!this.isEditable) return false;
+        const item = await Item.implementation.fromDropData(data);
+        if (!item) return false;
+        if (this.actor.uuid === item.parent?.uuid) return super._onDropItem(event, data);
+        if (item.type !== "kexborn-world-manager.organization-feature") {
+            return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.OnlyFeaturesAllowed"));
+        }
+        return super._onDropItem(event, data);
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.item-edit').on('click', async ev => {
+            ev.preventDefault();
+            const li = $(ev.currentTarget).closest(".item");
+            const itemId = li.attr("data-item-id");
+            const uuid = li.attr("data-uuid");
+            if (uuid) {
+                const doc = await fromUuid(uuid);
+                if (doc) doc.sheet.render(true);
+            } else if (itemId) {
+                const item = this.actor.items.get(itemId);
+                if (item) item.sheet.render(true);
+            }
+        });
+
+        if (!this.isEditable) return;
+
+        html.find('.token-radio').on('click', ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const newValue = parseInt($(ev.currentTarget).attr("data-value"));
+            if (!isNaN(newValue)) this.actor.update({ "system.influence": newValue });
+        });
+        html.find('.token-radio').on('contextmenu', ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.actor.update({ "system.influence": 0 });
+        });
+        html.find('.item-delete').on('click', async ev => {
+            ev.preventDefault();
+            const li = $(ev.currentTarget).closest(".item");
+            const itemId = li.attr("data-item-id");
+            const uuid = li.attr("data-uuid");
+            const listType = li.attr("data-list-type");
+            if (listType === "npc") {
+                const npcs = (this.actor.system.npcs || []).filter(id => id !== uuid);
+                await this.actor.update({ "system.npcs": npcs });
+            } else if (itemId) {
+                this.actor.deleteEmbeddedDocuments("Item", [itemId]);
+            }
+        });
+    }
+}
+
+export class FactionActorSheet extends BaseActorSheet {
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "actor", "faction"],
+            template: "modules/kexborn-world-manager/templates/faction-sheet.html",
+            width: 550, height: 500,
+            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
+            dragDrop: [{ dropSelector: ".sheet-body" }],
+            scrollY: [".sheet-body"]
+        });
+    }
+
+    async getData() {
+        const context = await super.getData();
+        context.theme = game.settings.get("kexborn-world-manager", "theme");
+        context.system = this.actor.system;
+        context.editable = this.isEditable;
+        context.docName = this.actor.name;
+        context.docImg = this.actor.img;
+        context.enrichedDescription = await SafeEditor.enrichHTML(this.actor.system.description || "", { async: true });
+        context.linkedNpcs = [];
+        for (let uuid of (this.actor.system.npcs || [])) {
+            const npcActor = fromUuidSync(uuid);
+            if (npcActor) context.linkedNpcs.push({ uuid: npcActor.uuid, img: npcActor.img, name: npcActor.name });
+        }
+        return context;
+    }
+
+    async _onDropActor(event, data) {
+        if (!this.isEditable) return false;
+        const droppedActor = await fromUuid(data.uuid);
+        if (!droppedActor) return false;
+        if (!droppedActor.type.startsWith("kexborn-world-manager.")) {
+            const npcs = new Set(this.actor.system.npcs || []);
+            if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded"));
+            npcs.add(droppedActor.uuid);
+            await this.actor.update({ "system.npcs": Array.from(npcs) });
+        }
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.item-edit').on('click', async ev => {
+            ev.preventDefault();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            if (uuid) {
+                const doc = await fromUuid(uuid);
+                if (doc) doc.sheet.render(true);
+            }
+        });
+
+        if (!this.isEditable) return;
+
+        html.find('.item-delete').on('click', async ev => {
+            ev.preventDefault();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            const npcs = (this.actor.system.npcs || []).filter(id => id !== uuid);
+            await this.actor.update({ "system.npcs": npcs });
+        });
+    }
 }
 
 export class OrganizationFeatureSheet extends BaseItemSheet {
-    static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions, { classes: ["sheet", "item", "organization-feature"], template: "modules/kexborn-world-manager/templates/organization-feature-sheet.html", width: 500, height: 450, scrollY: [".sheet-body"] }); }
-    async getData() { const context = await super.getData(); context.theme = game.settings.get("kexborn-world-manager", "theme"); context.system = this.item.system; context.editable = this.isEditable; context.docName = this.item.name; context.enrichedDescription = await SafeEditor.enrichHTML(this.item.system.description || "", { async: true }); return context; }
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "item", "organization-feature"],
+            template: "modules/kexborn-world-manager/templates/organization-feature-sheet.html",
+            width: 500, height: 450,
+            scrollY: [".sheet-body"]
+        });
+    }
+    async getData() {
+        const context = await super.getData();
+        context.theme = game.settings.get("kexborn-world-manager", "theme");
+        context.system = this.item.system;
+        context.editable = this.isEditable;
+        context.docName = this.item.name;
+        context.enrichedDescription = await SafeEditor.enrichHTML(this.item.system.description || "", { async: true });
+        return context;
+    }
 }
 
+// Устаревший лист фракции-предмета (сохранён для обратной совместимости)
 export class FactionSheet extends BaseItemSheet {
-    static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions, { classes: ["sheet", "item", "faction"], template: "modules/kexborn-world-manager/templates/faction-sheet.html", width: 550, height: 500, tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }], dragDrop: [{ dropSelector: ".sheet-body" }], scrollY: [".sheet-body"] }); }
-    async getData() { const context = await super.getData(); context.theme = game.settings.get("kexborn-world-manager", "theme"); context.system = this.item.system; context.editable = this.isEditable; context.docName = this.item.name; context.enrichedDescription = await SafeEditor.enrichHTML(this.item.system.description || "", { async: true }); context.linkedNpcs = []; for (let uuid of (this.item.system.npcs || [])) { const npcActor = fromUuidSync(uuid); if (npcActor) context.linkedNpcs.push({ uuid: npcActor.uuid, img: npcActor.img, name: npcActor.name }); } return context; }
-    async _onDrop(event) { if (!this.isEditable) return false; let data; try { data = JSON.parse(event.dataTransfer.getData("text/plain")); } catch (err) { return false; } if (data && data.type === "Actor") { const droppedActor = await fromUuid(data.uuid); if (droppedActor && ["npc", "character"].includes(droppedActor.type)) { const npcs = new Set(this.item.system.npcs || []); if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded")); npcs.add(droppedActor.uuid); return this.item.update({"system.npcs": Array.from(npcs)}); } } return super._onDrop(event); }
-    activateListeners(html) { super.activateListeners(html); if (!this.isEditable) return; html.find('.item-delete').on('click', async ev => { ev.preventDefault(); const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid"); const npcs = (this.item.system.npcs || []).filter(id => id !== uuid); await this.item.update({"system.npcs": npcs}); }); html.find('.item-edit').on('click', async ev => { ev.preventDefault(); const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid"); if (uuid) { const doc = await fromUuid(uuid); if (doc) doc.sheet.render(true); } }); }
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "item", "faction"],
+            template: "modules/kexborn-world-manager/templates/faction-sheet.html",
+            width: 550, height: 500,
+            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
+            dragDrop: [{ dropSelector: ".sheet-body" }],
+            scrollY: [".sheet-body"]
+        });
+    }
+
+    async getData() {
+        const context = await super.getData();
+        context.theme = game.settings.get("kexborn-world-manager", "theme");
+        context.system = this.item.system;
+        context.editable = this.isEditable;
+        context.docName = this.item.name;
+        context.docImg = this.item.img;
+        context.enrichedDescription = await SafeEditor.enrichHTML(this.item.system.description || "", { async: true });
+        context.linkedNpcs = [];
+        for (let uuid of (this.item.system.npcs || [])) {
+            const npcActor = fromUuidSync(uuid);
+            if (npcActor) context.linkedNpcs.push({ uuid: npcActor.uuid, img: npcActor.img, name: npcActor.name });
+        }
+        return context;
+    }
+
+    async _onDrop(event) {
+        if (!this.isEditable) return false;
+        let data;
+        try { data = JSON.parse(event.dataTransfer.getData("text/plain")); } catch (err) { return false; }
+        if (data && data.type === "Actor") {
+            const droppedActor = await fromUuid(data.uuid);
+            if (droppedActor && !droppedActor.type.startsWith("kexborn-world-manager.")) {
+                const npcs = new Set(this.item.system.npcs || []);
+                if (npcs.has(droppedActor.uuid)) return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.NpcAlreadyAdded"));
+                npcs.add(droppedActor.uuid);
+                return this.item.update({ "system.npcs": Array.from(npcs) });
+            }
+        }
+        return super._onDrop(event);
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.item-edit').on('click', async ev => {
+            ev.preventDefault();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            if (uuid) {
+                const doc = await fromUuid(uuid);
+                if (doc) doc.sheet.render(true);
+            }
+        });
+
+        if (!this.isEditable) return;
+
+        html.find('.item-delete').on('click', async ev => {
+            ev.preventDefault();
+            const uuid = $(ev.currentTarget).closest(".item").attr("data-uuid");
+            const npcs = (this.item.system.npcs || []).filter(id => id !== uuid);
+            await this.item.update({ "system.npcs": npcs });
+        });
+    }
 }
 
 export class CityStructureSheet extends BaseItemSheet {
-    static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions, { classes: ["sheet", "item", "city-structure"], template: "modules/kexborn-world-manager/templates/city-structure-sheet.html", width: 550, height: 550, tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }], scrollY: [".sheet-body"] }); }
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "item", "city-structure"],
+            template: "modules/kexborn-world-manager/templates/city-structure-sheet.html",
+            width: 550, height: 550,
+            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
+            scrollY: [".sheet-body"]
+        });
+    }
     
     async getData() { 
         const context = await super.getData(); 
@@ -386,6 +850,27 @@ export class CityStructureSheet extends BaseItemSheet {
 }
 
 export class SpecialPlaceSheet extends BaseActorSheet {
-    static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions, { classes: ["sheet", "actor", "special-place"], template: "modules/kexborn-world-manager/templates/special-place-sheet.html", width: 700, height: 700, scrollY: [".sheet-body"] }); }
-    async getData() { const context = await super.getData(); context.theme = game.settings.get("kexborn-world-manager", "theme"); context.system = this.actor.system; context.editable = this.isEditable; context.docName = this.actor.name; context.enrichedDescription = await SafeEditor.enrichHTML(this.actor.system.description || "", { async: true }); return context; }
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            classes: ["sheet", "actor", "special-place"],
+            template: "modules/kexborn-world-manager/templates/special-place-sheet.html",
+            width: 700, height: 700,
+            scrollY: [".sheet-body"]
+        });
+    }
+
+    async getData() {
+        const context = await super.getData();
+        context.theme = game.settings.get("kexborn-world-manager", "theme");
+        context.system = this.actor.system;
+        context.editable = this.isEditable;
+        context.docName = this.actor.name;
+        context.enrichedDescription = await SafeEditor.enrichHTML(this.actor.system.description || "", { async: true });
+        return context;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+        bindBannerContextMenu(this, html, "icons/svg/mountain.svg");
+    }
 }

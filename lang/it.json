@@ -3,10 +3,11 @@
     "Actor": {
       "kexborn-world-manager.special-place": "Luogo Speciale",
       "kexborn-world-manager.settlement": "Insediamento",
-      "kexborn-world-manager.organization": "Organizzazione"
+      "kexborn-world-manager.organization": "Organizzazione",
+      "kexborn-world-manager.faction": "Fazione"
     },
     "Item": {
-      "kexborn-world-manager.faction": "Fazione",
+      "kexborn-world-manager.faction": "Fazione (Deprecato)",
       "kexborn-world-manager.city-structure": "Struttura della Città",
       "kexborn-world-manager.organization-feature": "Caratteristica dell'Organizzazione"
     }
@@ -15,18 +16,18 @@
     "Settings": {
       "ThemeName": "Tema",
       "ThemeHint": "Seleziona lo stile visivo per le schede (si applica a tutti i giocatori).",
-      "ThemeDND": "Classic ⦁ Light",
-      "ThemeDNDDark": "Classic ⦁ Dark",
+      "ThemeDND": "Classico (Chiaro)",
+      "ThemeDNDDark": "Classico (Scuro)",
       "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi ⦁ Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi ⦁ Dark blue",
-      "ThemeScifiRed": "Sci-Fi ⦁ Red",
-      "ThemeScifiGreen": "Sci-Fi ⦁ Green",
-      "ThemeScifiOrange": "Sci-Fi ⦁ Orange",
-      "ThemeScifiViolet": "Sci-Fi ⦁ Violet",
-      "ThemeScifiGrey": "Sci-Fi ⦁ Grey",
-      "ThemeUniversal": "Universal ⦁ Light",
-      "ThemeUniversalDark": "Universal ⦁ Dark",
+      "ThemeScifiLightBlue": "Sci-Fi Azzurro",
+      "ThemeScifiDarkBlue": "Sci-Fi Blu scuro",
+      "ThemeScifiRed": "Sci-Fi Rosso",
+      "ThemeScifiGreen": "Sci-Fi Verde",
+      "ThemeScifiOrange": "Sci-Fi Arancione",
+      "ThemeScifiViolet": "Sci-Fi Viola",
+      "ThemeScifiGrey": "Sci-Fi Grigio",
+      "ThemeUniversal": "Universale (Chiaro)",
+      "ThemeUniversalDark": "Universale (Scuro)",
       
       "InfraViewName": "Visualizzazione Infrastruttura",
       "InfraViewHint": "Scegli come apparirà la scheda delle strutture negli insediamenti.",
@@ -49,6 +50,17 @@
       "GenreMenuLabel": "Apri Editor",
       "GenreMenuHint": "Personalizza la lista delle strutture disponibili per Fantasy, Sci-Fi ed Età Moderna.",
       "GenreMenuTitle": "Impostazioni Generi e Categorie"
+    },
+
+    "Migration": {
+      "MenuName": "Migra Fazioni in Attori",
+      "MenuLabel": "Copia Fazioni",
+      "MenuHint": "Copia i vecchi oggetti Fazione in Attori e li sostituisce automaticamente negli insediamenti mantenendo l'influenza. Gli oggetti originali non vengono eliminati.",
+      "Title": "Migra Fazioni da Oggetti ad Attori",
+      "ConfirmText": "Copiare tutti i vecchi oggetti Fazione in Attori e sostituirli automaticamente negli insediamenti esistenti mantenendo i valori di influenza? Gli oggetti Fazione originali non verranno eliminati.",
+      "RunButton": "Migra",
+      "CancelButton": "Annulla",
+      "Success": "Migrazione completata! Attori Fazione creati: {created}. Insediamenti aggiornati: {settlements}."
     },
     
     "Genres": {
@@ -112,6 +124,11 @@
       "Features": "Caratteristiche",
       "SettlementGenre": "Genere dell'Insediamento:",
       "RequiredStructures": "Strutture richieste\n(Collegamenti albero):",
+
+      "BannerMenu": {
+        "Replace": "Sostituisci immagine",
+        "ShowPlayers": "Mostra ai giocatori"
+      },
       
       "Placeholders": {
         "SettlementName": "Nome dell'Insediamento",
@@ -127,6 +144,7 @@
       
       "Tooltips": {
         "ChangeBanner": "Clicca per cambiare l'immagine",
+        "BannerMenuHint": "Tasto Sinistro - sostituisci immagine | Tasto Destro - menu (mostra ai giocatori)",
         "LockToggle": "Attiva/disattiva blocco modifica",
         "RemoveFromCity": "Rimuovi dalla città",
         "Remove": "Rimuovi",
@@ -163,6 +181,7 @@
       "UnlockToEdit": "Sblocca la scheda per aggiungere oggetti.",
       "UnlockToEditInfra": "Sblocca la scheda (icona lucchetto) per modificare l'infrastruttura.",
       "OrgAlreadyAdded": "L'organizzazione è già stata aggiunta.",
+      "FactionAlreadyAdded": "La fazione è già stata aggiunta.",
       "NpcAlreadyAdded": "Il personaggio è già stato aggiunto.",
       "AlreadyAdded": "\"{name}\" è già stato aggiunto!",
       "LevelTooHigh": "Impossibile costruire! Il livello dell'edificio ({itemLvl}) è superiore al livello della città ({cityLvl}).",
