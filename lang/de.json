@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi Grey",
       "ThemeUniversal": "Universal (Hell)",
       "ThemeUniversalDark": "Universal (Dunkel)",
-      
+
       "InfraViewName": "Infrastruktur-Anzeige",
       "InfraViewHint": "Wählen Sie, wie der Struktur-Reiter in Siedlungen aussehen soll.",
       "InfraViewList": "Klassische Liste (Drag & Drop aus Ordnern)",
       "InfraViewTree": "Entwicklungsbaum (interaktive Schaltflächen)",
-      
+
       "EnableNpcsTabName": "Reiter: Bekannte Gesichter",
       "EnableNpcsTabHint": "Zeigt den Reiter für bekannte Gesichter in Siedlungen an.",
-      
+
       "EnableInfraTabName": "Reiter: Infrastruktur",
       "EnableInfraTabHint": "Zeigt den Struktur-Reiter in Siedlungen an.",
-      
+
       "ShowSettlementStatsName": "Siedlungsstatistiken",
       "ShowSettlementStatsHint": "Zeigt den Block mit Armee-, Gesetz-, Kulturpunkten usw. auf dem Infrastruktur-Reiter der Siedlung an.",
-      
+
       "EnableInfluenceTabName": "Reiter: Einfluss",
       "EnableInfluenceTabHint": "Zeigt den Fraktionen- und Organisationen-Reiter an.",
-      
+
       "GenreMenuName": "Genres und Kategorien-Editor",
       "GenreMenuLabel": "Editor öffnen",
-      "GenreMenuHint": "Passen Sie die Liste der verfügbaren Strukturen für Fantasy, Sci-Fi und die moderne Zeit an.",
+      "GenreMenuHint": "Passen Sie die Liste der verfügbaren Strukturen für Fantasy, Sci-Fi, die moderne Zeit und eigene Genres an.",
       "GenreMenuTitle": "Einstellungen für Genres und Kategorien"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "Abbrechen",
       "Success": "Migration abgeschlossen! Erstellte Fraktions-Akteure: {created}. Aktualisierte Siedlungen: {settlements}."
     },
-    
+
     "Genres": {
       "Fantasy": "Fantasy",
       "Modern": "Moderne Zeit",
       "Scifi": "Sci-Fi",
-      "Universal": "Universal (Multi-Genre)"
+      "Universal": "Universal (Multi-Genre)",
+      "NewGenre": "Neues Genre"
     },
-    
+
     "Categories": {
       "Power": "Macht & Gesetz",
       "Cult": "Kult & Wohlfahrt",
@@ -82,7 +83,7 @@
       "Special": "Besondere",
       "NewCategory": "Neue Kategorie"
     },
-    
+
     "Tabs": {
       "Description": "Beschreibung",
       "NPCs": "Bekannte Gesichter",
@@ -93,7 +94,7 @@
       "Factions": "Fraktionen",
       "Organizations": "Organisationen"
     },
-    
+
     "Stats": {
       "Army": "Armee",
       "Law": "Gesetz",
@@ -107,18 +108,19 @@
       "Zeal": "Eifer",
       "Influence": "Einfluss"
     },
-    
+
     "OrgSubtypes": {
       "Title": "Organisationstypen",
       "Strongmen": "Kraftprotze",
       "Agility": "Akrobaten",
       "Sages": "Gelehrte"
     },
-    
+
     "UI": {
       "Level": "STUFE",
       "LevelNormal": "Stufe",
       "Genre": "Genre",
+      "GenreName": "Genrename",
       "Category": "Kategorie",
       "Priority": "Priorität",
       "Features": "Merkmale",
@@ -129,7 +131,7 @@
         "Replace": "Bild ersetzen",
         "ShowPlayers": "Spielern zeigen"
       },
-      
+
       "Placeholders": {
         "SettlementName": "Name der Siedlung",
         "OrganizationName": "Name der Organisation",
@@ -141,7 +143,7 @@
         "Link2": "Verknüpfung 2",
         "Link3": "Verknüpfung 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "Klicken, um das Bild zu ändern",
         "BannerMenuHint": "LMB - Bild ersetzen | RMB - Menü (Spielern zeigen)",
@@ -154,29 +156,32 @@
         "Show": "Anzeigen",
         "Hide": "Verbergen",
         "DeleteForever": "Für immer löschen",
+        "DeleteGenre": "Genre löschen",
+        "DeleteGenreConfirm": "Sind Sie sicher, dass Sie dieses Genre und alle zugehörigen Kategorien löschen möchten?",
         "DefaultCategory": "Standardkategorie",
         "ChangePortrait": "Akteursporträt ändern (für Image Hover)"
       },
-      
+
       "Notes": {
         "BonusesHint": "Geben Sie an, welche Werte sich verbessern oder verschlechtern (Sie können negative Zahlen wie -1 eingeben).",
-        "GenreMenuDesc": "Hier können Sie Kategorien für jedes Genre konfigurieren. Standardkategorien können nicht gelöscht, aber ausgeblendet werden.",
+        "GenreMenuDesc": "Hier können Sie eigene Genres erstellen und Kategorien für jedes Genre konfigurieren. Standardgenres und -kategorien können nicht gelöscht, Standardkategorien aber ausgeblendet werden.",
         "PortraitHoverText1": "Akteursporträt (Image Hover):",
         "PortraitHoverText2": "Klicken Sie auf das Symbol links, um ein transparentes PNG hochzuladen.",
         "PortraitHoverText3": "Dies ersetzt das Standard-Foundry-Bild beim Darüberschweben über einen unsichtbaren Token."
       },
-      
+
       "Buttons": {
+        "AddGenre": "Genre hinzufügen",
         "AddCategory": "Eigene Kategorie hinzufügen",
         "SaveSettings": "Einstellungen speichern"
       },
-      
+
       "Table": {
         "CategoryName": "Kategoriename",
         "Actions": "Aktionen"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "Entsperren Sie den Bogen, um Objekte hinzuzufügen.",
       "UnlockToEditInfra": "Entsperren Sie den Bogen (Schloss-Symbol), um die Infrastruktur zu ändern.",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "Bauen Sie zuerst die erforderlichen Strukturen!",
       "OriginalNotFound": "Originalgebäude nicht in der Welt gefunden!"
     },
-    
+
     "Tree": {
       "Required": "Benötigt:",
       "RequiredCityLevel": "Benötigtes Stadtlevel:",

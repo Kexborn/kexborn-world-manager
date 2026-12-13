@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi Grigio",
       "ThemeUniversal": "Universale (Chiaro)",
       "ThemeUniversalDark": "Universale (Scuro)",
-      
+
       "InfraViewName": "Visualizzazione Infrastruttura",
       "InfraViewHint": "Scegli come apparirà la scheda delle strutture negli insediamenti.",
       "InfraViewList": "Lista Classica (trascina e rilascia dalle cartelle)",
       "InfraViewTree": "Albero di Sviluppo (pulsanti interattivi)",
-      
+
       "EnableNpcsTabName": "Scheda: Facce Conosciute",
       "EnableNpcsTabHint": "Mostra la scheda dei volti noti negli insediamenti.",
-      
+
       "EnableInfraTabName": "Scheda: Infrastruttura",
       "EnableInfraTabHint": "Mostra la scheda delle strutture negli insediamenti.",
-      
+
       "ShowSettlementStatsName": "Statistiche dell'Insediamento",
       "ShowSettlementStatsHint": "Mostra il blocco con i punti Esercito, Legge, Cultura, ecc. nella scheda dell'infrastruttura dell'insediamento.",
-      
+
       "EnableInfluenceTabName": "Scheda: Influenza",
       "EnableInfluenceTabHint": "Mostra la scheda delle fazioni e organizzazioni.",
-      
+
       "GenreMenuName": "Editor di Generi e Categorie",
       "GenreMenuLabel": "Apri Editor",
-      "GenreMenuHint": "Personalizza la lista delle strutture disponibili per Fantasy, Sci-Fi ed Età Moderna.",
+      "GenreMenuHint": "Personalizza la lista delle strutture disponibili per Fantasy, Sci-Fi, Età Moderna e generi personalizzati.",
       "GenreMenuTitle": "Impostazioni Generi e Categorie"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "Annulla",
       "Success": "Migrazione completata! Attori Fazione creati: {created}. Insediamenti aggiornati: {settlements}."
     },
-    
+
     "Genres": {
       "Fantasy": "Fantasy",
       "Modern": "Età Moderna",
       "Scifi": "Sci-Fi",
-      "Universal": "Universale (Multigenere)"
+      "Universal": "Universale (Multigenere)",
+      "NewGenre": "Nuovo Genere"
     },
-    
+
     "Categories": {
       "Power": "Potere e Legge",
       "Cult": "Culto e Benessere",
@@ -82,7 +83,7 @@
       "Special": "Speciali",
       "NewCategory": "Nuova Categoria"
     },
-    
+
     "Tabs": {
       "Description": "Descrizione",
       "NPCs": "Facce Conosciute",
@@ -93,7 +94,7 @@
       "Factions": "Fazioni",
       "Organizations": "Organizzazioni"
     },
-    
+
     "Stats": {
       "Army": "Esercito",
       "Law": "Legge",
@@ -107,18 +108,19 @@
       "Zeal": "Fervore",
       "Influence": "Influenza"
     },
-    
+
     "OrgSubtypes": {
       "Title": "Sottotipi di Organizzazione",
       "Strongmen": "Forzuti",
       "Agility": "Acrobati",
       "Sages": "Saggi"
     },
-    
+
     "UI": {
       "Level": "LIVELLO",
       "LevelNormal": "Livello",
       "Genre": "Genere",
+      "GenreName": "Nome del Genere",
       "Category": "Categoria",
       "Priority": "Priorità",
       "Features": "Caratteristiche",
@@ -129,7 +131,7 @@
         "Replace": "Sostituisci immagine",
         "ShowPlayers": "Mostra ai giocatori"
       },
-      
+
       "Placeholders": {
         "SettlementName": "Nome dell'Insediamento",
         "OrganizationName": "Nome dell'Organizzazione",
@@ -141,7 +143,7 @@
         "Link2": "Collegamento 2",
         "Link3": "Collegamento 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "Clicca per cambiare l'immagine",
         "BannerMenuHint": "Tasto Sinistro - sostituisci immagine | Tasto Destro - menu (mostra ai giocatori)",
@@ -154,29 +156,32 @@
         "Show": "Mostra",
         "Hide": "Nascondi",
         "DeleteForever": "Elimina per sempre",
+        "DeleteGenre": "Elimina genere",
+        "DeleteGenreConfirm": "Sei sicuro di voler eliminare questo genere e tutte le sue categorie?",
         "DefaultCategory": "Categoria predefinita",
         "ChangePortrait": "Cambia ritratto (per Image Hover)"
       },
-      
+
       "Notes": {
         "BonusesHint": "Specifica quali statistiche migliorano o diminuiscono (puoi inserire numeri negativi, es. -1).",
-        "GenreMenuDesc": "Qui puoi configurare le categorie per ogni genere. Le categorie standard non possono essere eliminate, ma possono essere nascoste.",
+        "GenreMenuDesc": "Qui puoi creare generi personalizzati e configurare le categorie per ciascun genere. I generi e le categorie standard non possono essere eliminati, ma le categorie predefinite possono essere nascoste.",
         "PortraitHoverText1": "Ritratto (Image Hover):",
         "PortraitHoverText2": "Clicca sull'icona a sinistra per caricare un PNG trasparente.",
         "PortraitHoverText3": "Questo sostituirà l'immagine standard di Foundry al passaggio del mouse su un token invisibile."
       },
-      
+
       "Buttons": {
+        "AddGenre": "Aggiungi Genere",
         "AddCategory": "Aggiungi Categoria Personalizzata",
         "SaveSettings": "Salva Impostazioni"
       },
-      
+
       "Table": {
         "CategoryName": "Nome Categoria",
         "Actions": "Azioni"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "Sblocca la scheda per aggiungere oggetti.",
       "UnlockToEditInfra": "Sblocca la scheda (icona lucchetto) per modificare l'infrastruttura.",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "Costruisci prima le strutture richieste!",
       "OriginalNotFound": "Edificio originale non trovato nel mondo!"
     },
-    
+
     "Tree": {
       "Required": "Richiesto:",
       "RequiredCityLevel": "Livello città richiesto:",

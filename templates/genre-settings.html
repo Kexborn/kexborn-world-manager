@@ -1,17 +1,34 @@
 <form autocomplete="off" class="kexborn-genres-form">
     <p class="notes">{{localize 'KEXBORN.UI.Notes.GenreMenuDesc'}}</p>
     
-    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+    <div style="display: flex; gap: 8px; margin-bottom: 10px; align-items: center;">
         <select name="activeTab" class="genre-selector" style="flex: 1; font-weight: bold; font-size: 16px;">
             {{#each genres as |genre genreId|}}
             <option value="{{genreId}}" {{#if (eq genreId ../activeTab)}}selected{{/if}}>{{genre.name}}</option>
             {{/each}}
         </select>
+        <button type="button" class="add-genre" style="flex: 0 0 auto; width: auto; padding: 0 12px; white-space: nowrap;" title="{{localize 'KEXBORN.UI.Buttons.AddGenre'}}">
+            <i class="fas fa-plus"></i> {{localize 'KEXBORN.UI.Buttons.AddGenre'}}
+        </button>
     </div>
 
     <div class="genres-container">
         {{#each genres as |genre genreId|}}
         <div class="genre-tab" data-tab="{{genreId}}" style="display: {{#if (eq genreId ../activeTab)}}block{{else}}none{{/if}};">
+            <input type="hidden" name="{{genreId}}.default" value="{{genre.default}}">
+
+            {{#if genre.default}}
+                <input type="hidden" name="{{genreId}}.name" value="{{genre.name}}">
+            {{else}}
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px; padding: 6px 8px; background: rgba(0,0,0,0.05); border-radius: 4px;">
+                    <label style="flex: 0 0 auto; font-weight: bold; margin: 0;">{{localize 'KEXBORN.UI.GenreName'}}:</label>
+                    <input type="text" class="genre-name-input" data-genre="{{genreId}}" name="{{genreId}}.name" value="{{genre.name}}" style="flex: 1; font-weight: bold;"/>
+                    <button type="button" class="delete-genre" data-genre="{{genreId}}" style="flex: 0 0 auto; width: auto; padding: 0 10px; color: #ff6b6b;" title="{{localize 'KEXBORN.UI.Tooltips.DeleteGenre'}}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            {{/if}}
+
             <table style="margin-bottom: 10px;">
                 <tr>
                     <th style="text-align: left;">{{localize 'KEXBORN.UI.Table.CategoryName'}}</th>
@@ -23,8 +40,8 @@
                         <input type="text" name="{{genreId}}.categories.{{catId}}.label" value="{{cat.label}}" {{#if cat.default}}readonly style="background: rgba(0,0,0,0.05);" title="{{localize 'KEXBORN.UI.Tooltips.DefaultCategory'}}"{{/if}}/>
                     </td>
                     <td style="text-align: center;">
-                        <input type="hidden" name="{{genreId}}.categories.{{catId}}.default" value="{{cat.default}}" data-dtype="Boolean">
-                        <input type="hidden" name="{{genreId}}.categories.{{catId}}.hidden" value="{{cat.hidden}}" class="hidden-flag" data-dtype="Boolean">
+                        <input type="hidden" name="{{genreId}}.categories.{{catId}}.default" value="{{cat.default}}">
+                        <input type="hidden" name="{{genreId}}.categories.{{catId}}.hidden" value="{{cat.hidden}}" class="hidden-flag">
                         
                         {{#if cat.default}}
                             <a class="toggle-hide" data-genre="{{genreId}}" data-category="{{catId}}" title="{{#if cat.hidden}}{{localize 'KEXBORN.UI.Tooltips.Show'}}{{else}}{{localize 'KEXBORN.UI.Tooltips.Hide'}}{{/if}}">

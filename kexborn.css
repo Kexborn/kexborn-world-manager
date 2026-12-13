@@ -260,11 +260,21 @@ form.kbm-window .sheet-main {
     display: flex; 
     flex-direction: column; 
     min-width: 0; 
+    min-height: 0;
     padding: 15px; 
 }
 
 form.kbm-window .sheet-header { display: flex; flex-direction: column; flex: 0 0 auto; margin-bottom: 15px; position: relative; width: 100%; }
-form.kbm-window .sheet-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding-right: 5px; }
+
+form.kbm-window .sheet-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
 
 /* Боковая панель (Сайдбар Города) */
 form.kbm-window .settlement-sidebar { 
@@ -298,7 +308,20 @@ form.kbm-window .settlement-sidebar .item.active { opacity: 1; color: var(--kbm-
 
 /* Вкладки */
 form.kbm-window .tab { display: none; }
-form.kbm-window .tab.active { display: block; }
+form.kbm-window .tab.active { display: block; flex: 0 0 auto; width: 100%; }
+form.kbm-window .tab.description.active {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+}
+form.kbm-window .sheet-body > h2,
+form.kbm-window .tab.description > h2,
+form.kbm-window .sheet-body > div:not(.prose-editor-container):not(.tab),
+form.kbm-window .tab.description > div:not(.prose-editor-container) {
+    flex: 0 0 auto;
+}
 
 /* Тексты и рамки */
 form.kbm-window h1, form.kbm-window h2, form.kbm-window h3, form.kbm-window h4, form.kbm-window label, form.kbm-window strong { color: var(--kbm-text) !important; font-family: var(--kbm-font-header) !important; border-color: var(--kbm-border) !important; margin-top: 0; }
@@ -335,29 +358,66 @@ form.kbm-window .org-stat-input { width: 35px; height: 22px; text-align: center;
 
 /* Редактор */
 form.kbm-window .prose-editor-container { 
-    min-height: 250px; 
+    flex: 1 1 0;
+    min-height: 180px; 
     border-radius: 5px; 
     border: 1px dashed var(--kbm-border) !important; 
     background: var(--kbm-panel) !important; 
     display: flex; 
-    flex-direction: column; 
+    flex-direction: column;
+    overflow: hidden;
 }
-form.kbm-window .prose-editor-container .editor { 
-    min-height: 250px; 
-    flex: 1; 
-    display: flex; 
-    flex-direction: column; 
-}
-form.kbm-window .prose-editor-container .editor-content,
+form.kbm-window .prose-editor-container .editor,
 form.kbm-window .prose-editor-container prose-mirror { 
-    min-height: 250px; 
-    padding: 10px; 
+    flex: 1 1 0; 
+    min-height: 0 !important; 
+    height: 100%;
+    display: flex; 
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    color: var(--kbm-text) !important;
+}
+form.kbm-window .prose-editor-container .editor .editor-edit {
+    z-index: 5;
+}
+form.kbm-window .prose-editor-container .editor-menu,
+form.kbm-window .prose-editor-container menu { 
+    flex: 0 0 auto;
+    background: rgba(0, 0, 0, 0.15) !important; 
+    border-bottom: 1px solid var(--kbm-border) !important; 
+    margin: 0 !important;
+}
+form.kbm-window .prose-editor-container .editor-container {
+    flex: 1 1 0;
+    min-height: 0 !important;
+    position: relative;
+    overflow: hidden !important;
+    margin: 0 !important;
+}
+form.kbm-window .prose-editor-container .editor > .editor-content { 
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0 !important;
+    height: 100%;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+    padding: 10px 12px 24px 12px; 
     color: var(--kbm-text) !important; 
-    flex: 1; 
-    overflow-y: auto; 
+}
+form.kbm-window .prose-editor-container .editor-container .editor-content {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px 24px 12px !important;
+    color: var(--kbm-text) !important;
 }
 
-form.kbm-window .editor-menu { background: rgba(0, 0, 0, 0.15) !important; border-bottom: 1px solid var(--kbm-border) !important; }
 form.kbm-window .editor-menu button, form.kbm-window .editor-menu select { color: var(--kbm-text) !important; }
 form.kbm-window .editor-menu button:hover, form.kbm-window .editor-menu button.active { background: var(--kbm-border) !important; color: var(--kbm-bg-color) !important; border-radius: 3px; text-shadow: none !important; }
 

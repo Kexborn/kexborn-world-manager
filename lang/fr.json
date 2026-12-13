@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi Gris",
       "ThemeUniversal": "Universel (Clair)",
       "ThemeUniversalDark": "Universel (Sombre)",
-      
+
       "InfraViewName": "Affichage de l'infrastructure",
       "InfraViewHint": "Choisissez l'apparence de l'onglet des structures dans les colonies.",
       "InfraViewList": "Liste classique (glisser-déposer depuis les dossiers)",
       "InfraViewTree": "Arbre de développement (boutons interactifs)",
-      
+
       "EnableNpcsTabName": "Onglet : Visages familiers",
       "EnableNpcsTabHint": "Afficher l'onglet des visages familiers dans les colonies.",
-      
+
       "EnableInfraTabName": "Onglet : Infrastructure",
       "EnableInfraTabHint": "Afficher l'onglet des structures dans les colonies.",
-      
+
       "ShowSettlementStatsName": "Statistiques de la colonie",
       "ShowSettlementStatsHint": "Affiche le bloc avec les points d'Armée, de Loi, de Culture, etc. sur l'onglet infrastructure de la colonie.",
-      
+
       "EnableInfluenceTabName": "Onglet : Influence",
       "EnableInfluenceTabHint": "Afficher l'onglet des factions et organisations.",
-      
+
       "GenreMenuName": "Éditeur de genres et catégories",
       "GenreMenuLabel": "Ouvrir l'éditeur",
-      "GenreMenuHint": "Personnalisez la liste des structures disponibles pour la Fantasy, la Sci-Fi et l'Époque Moderne.",
+      "GenreMenuHint": "Personnalisez la liste des structures disponibles pour la Fantasy, la Sci-Fi, l'Époque Moderne et vos genres personnalisés.",
       "GenreMenuTitle": "Paramètres des genres et catégories"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "Annuler",
       "Success": "Migration terminée ! Acteurs de faction créés : {created}. Colonies mises à jour : {settlements}."
     },
-    
+
     "Genres": {
       "Fantasy": "Fantasy",
       "Modern": "Époque Moderne",
       "Scifi": "Sci-Fi",
-      "Universal": "Universel (Multigenre)"
+      "Universal": "Universel (Multigenre)",
+      "NewGenre": "Nouveau Genre"
     },
-    
+
     "Categories": {
       "Power": "Pouvoir et Loi",
       "Cult": "Culte et Bien-être",
@@ -82,7 +83,7 @@
       "Special": "Spécial",
       "NewCategory": "Nouvelle Catégorie"
     },
-    
+
     "Tabs": {
       "Description": "Description",
       "NPCs": "Visages familiers",
@@ -93,7 +94,7 @@
       "Factions": "Factions",
       "Organizations": "Organisations"
     },
-    
+
     "Stats": {
       "Army": "Armée",
       "Law": "Loi",
@@ -107,18 +108,19 @@
       "Zeal": "Zèle",
       "Influence": "Influence"
     },
-    
+
     "OrgSubtypes": {
       "Title": "Sous-types d'organisation",
       "Strongmen": "Costauds",
       "Agility": "Acrobates",
       "Sages": "Érudits"
     },
-    
+
     "UI": {
       "Level": "NIVEAU",
       "LevelNormal": "Niveau",
       "Genre": "Genre",
+      "GenreName": "Nom du genre",
       "Category": "Catégorie",
       "Priority": "Priorité",
       "Features": "Caractéristiques",
@@ -129,7 +131,7 @@
         "Replace": "Remplacer l'image",
         "ShowPlayers": "Montrer aux joueurs"
       },
-      
+
       "Placeholders": {
         "SettlementName": "Nom de la colonie",
         "OrganizationName": "Nom de l'organisation",
@@ -141,7 +143,7 @@
         "Link2": "Lien 2",
         "Link3": "Lien 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "Cliquez pour changer l'image",
         "BannerMenuHint": "Clic Gauche - remplacer l'image | Clic Droit - menu (montrer aux joueurs)",
@@ -154,29 +156,32 @@
         "Show": "Afficher",
         "Hide": "Masquer",
         "DeleteForever": "Supprimer définitivement",
+        "DeleteGenre": "Supprimer le genre",
+        "DeleteGenreConfirm": "Êtes-vous sûr de vouloir supprimer ce genre et toutes ses catégories ?",
         "DefaultCategory": "Catégorie par défaut",
         "ChangePortrait": "Changer le portrait de l'acteur (pour Image Hover)"
       },
-      
+
       "Notes": {
         "BonusesHint": "Indiquez quelles statistiques s'améliorent ou diminuent (vous pouvez entrer des nombres négatifs, ex. -1).",
-        "GenreMenuDesc": "Ici, vous pouvez configurer les catégories pour chaque genre. Les catégories standard ne peuvent pas être supprimées, mais peuvent être masquées.",
+        "GenreMenuDesc": "Ici, vous pouvez créer vos propres genres et configurer les catégories pour chaque genre. Les genres et catégories standard ne peuvent pas être supprimés, mais les catégories par défaut peuvent être masquées.",
         "PortraitHoverText1": "Portrait de l'acteur (Image Hover) :",
         "PortraitHoverText2": "Cliquez sur l'icône à gauche pour télécharger un PNG transparent.",
         "PortraitHoverText3": "Cela remplacera l'image standard de Foundry lors du survol d'un token invisible."
       },
-      
+
       "Buttons": {
+        "AddGenre": "Ajouter un genre",
         "AddCategory": "Ajouter une catégorie personnalisée",
         "SaveSettings": "Enregistrer les paramètres"
       },
-      
+
       "Table": {
         "CategoryName": "Nom de la catégorie",
         "Actions": "Actions"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "Déverrouillez la fiche pour ajouter des objets.",
       "UnlockToEditInfra": "Déverrouillez la fiche (icône de cadenas) pour modifier l'infrastructure.",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "Construisez d'abord les structures requises !",
       "OriginalNotFound": "Bâtiment d'origine introuvable dans le monde !"
     },
-    
+
     "Tree": {
       "Required": "Requis :",
       "RequiredCityLevel": "Niveau de ville requis :",

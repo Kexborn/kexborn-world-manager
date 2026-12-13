@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi グレー",
       "ThemeUniversal": "ユニバーサル（ライト）",
       "ThemeUniversalDark": "ユニバーサル（ダーク）",
-      
+
       "InfraViewName": "インフラの表示",
       "InfraViewHint": "居住地の施設タブの表示方法を選択します。",
       "InfraViewList": "クラシックリスト（フォルダからドラッグ＆ドロップ）",
       "InfraViewTree": "開発ツリー（インタラクティブボタン）",
-      
+
       "EnableNpcsTabName": "タブ：見知った顔",
       "EnableNpcsTabHint": "居住地に見知った顔タブを表示します。",
-      
+
       "EnableInfraTabName": "タブ：インフラ",
       "EnableInfraTabHint": "居住地に施設タブを表示します。",
-      
+
       "ShowSettlementStatsName": "居住地のステータス",
       "ShowSettlementStatsHint": "居住地のインフラタブに軍事、法、文化などのポイントブロックを表示します。",
-      
+
       "EnableInfluenceTabName": "タブ：影響力",
       "EnableInfluenceTabHint": "派閥と組織のタブを表示します。",
-      
+
       "GenreMenuName": "ジャンルとカテゴリのエディタ",
       "GenreMenuLabel": "エディタを開く",
-      "GenreMenuHint": "ファンタジー、SF、現代で利用可能な施設のリストをカスタマイズします。",
+      "GenreMenuHint": "ファンタジー、SF、現代、および独自のジャンルで利用可能な施設のリストをカスタマイズします。",
       "GenreMenuTitle": "ジャンルとカテゴリの設定"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "キャンセル",
       "Success": "移行が完了しました！作成された派閥アクター：{created}。更新された居住地：{settlements}。"
     },
-    
+
     "Genres": {
       "Fantasy": "ファンタジー",
       "Modern": "現代",
       "Scifi": "SF",
-      "Universal": "ユニバーサル（全ジャンル）"
+      "Universal": "ユニバーサル（全ジャンル）",
+      "NewGenre": "新しいジャンル"
     },
-    
+
     "Categories": {
       "Power": "権力と法",
       "Cult": "信仰と福祉",
@@ -82,7 +83,7 @@
       "Special": "特別",
       "NewCategory": "新しいカテゴリ"
     },
-    
+
     "Tabs": {
       "Description": "説明",
       "NPCs": "見知った顔",
@@ -93,7 +94,7 @@
       "Factions": "派閥",
       "Organizations": "組織"
     },
-    
+
     "Stats": {
       "Army": "軍事",
       "Law": "法",
@@ -107,18 +108,19 @@
       "Zeal": "熱意",
       "Influence": "影響力"
     },
-    
+
     "OrgSubtypes": {
       "Title": "組織のサブタイプ",
       "Strongmen": "怪力",
       "Agility": "軽業",
       "Sages": "賢者"
     },
-    
+
     "UI": {
       "Level": "レベル",
       "LevelNormal": "レベル",
       "Genre": "ジャンル",
+      "GenreName": "ジャンル名",
       "Category": "カテゴリ",
       "Priority": "優先度",
       "Features": "特徴",
@@ -129,7 +131,7 @@
         "Replace": "画像を変更",
         "ShowPlayers": "プレイヤーに表示"
       },
-      
+
       "Placeholders": {
         "SettlementName": "居住地の名前",
         "OrganizationName": "組織の名前",
@@ -141,7 +143,7 @@
         "Link2": "リンク 2",
         "Link3": "リンク 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "クリックして画像を変更",
         "BannerMenuHint": "左クリック - 画像を変更 | 右クリック - メニュー（プレイヤーに表示）",
@@ -154,29 +156,32 @@
         "Show": "表示",
         "Hide": "非表示",
         "DeleteForever": "完全に削除",
+        "DeleteGenre": "ジャンルを削除",
+        "DeleteGenreConfirm": "このジャンルとそのすべてのカテゴリを削除してもよろしいですか？",
         "DefaultCategory": "デフォルトカテゴリ",
         "ChangePortrait": "アクターのポートレートを変更（Image Hover用）"
       },
-      
+
       "Notes": {
         "BonusesHint": "どのステータスが向上または減少するかを指定します（例：-1などの負の数も入力可能です）。",
-        "GenreMenuDesc": "ここで各ジャンルのカテゴリを設定できます。標準カテゴリは削除できませんが、非表示にすることは可能です。",
+        "GenreMenuDesc": "ここで独自のジャンルを作成し、各ジャンルのカテゴリを設定できます。標準のジャンルとカテゴリは削除できませんが、デフォルトカテゴリは非表示にできます。",
         "PortraitHoverText1": "アクターのポートレート（Image Hover用）：",
         "PortraitHoverText2": "左側のアイコンをクリックして透明なPNGをアップロードしてください。",
         "PortraitHoverText3": "これにより、透明なトークンにカーソルを合わせたときに標準のFoundry画像が置き換わります。"
       },
-      
+
       "Buttons": {
+        "AddGenre": "ジャンルを追加",
         "AddCategory": "独自のカテゴリを追加",
         "SaveSettings": "設定を保存"
       },
-      
+
       "Table": {
         "CategoryName": "カテゴリ名",
         "Actions": "アクション"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "オブジェクトを追加するにはシートのロックを解除してください。",
       "UnlockToEditInfra": "インフラを変更するにはシートのロック（南京錠アイコン）を解除してください。",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "まず必要な施設を建設してください！",
       "OriginalNotFound": "ワールド内に元の建物が見つかりません！"
     },
-    
+
     "Tree": {
       "Required": "必要：",
       "RequiredCityLevel": "必要な都市レベル：",

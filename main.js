@@ -6,6 +6,7 @@ function getDefaultGenres() {
     return {
         "fantasy": {
             name: game.i18n.localize("KEXBORN.Genres.Fantasy"),
+            default: true,
             categories: {
                 "power": { label: game.i18n.localize("KEXBORN.Categories.Power"), default: true, hidden: false },
                 "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult"), default: true, hidden: false },
@@ -18,6 +19,7 @@ function getDefaultGenres() {
         },
         "modern": {
             name: game.i18n.localize("KEXBORN.Genres.Modern"),
+            default: true,
             categories: {
                 "power": { label: game.i18n.localize("KEXBORN.Categories.Power"), default: true, hidden: false },
                 "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult"), default: true, hidden: false },
@@ -31,6 +33,7 @@ function getDefaultGenres() {
         },
         "scifi": {
             name: game.i18n.localize("KEXBORN.Genres.Scifi"),
+            default: true,
             categories: {
                 "power": { label: game.i18n.localize("KEXBORN.Categories.Power"), default: true, hidden: false },
                 "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult"), default: true, hidden: false },
@@ -172,17 +175,80 @@ class GenreSettingsApp extends FormApplication {
             id: "kexborn-genres-menu",
             title: "KEXBORN.Settings.GenreMenuTitle",
             template: "modules/kexborn-world-manager/templates/genre-settings.html",
-            width: 500, height: "auto", closeOnSubmit: true
+            width: 520, height: "auto", closeOnSubmit: true
+        });
+    }
+
+    _normalizeGenres(rawGenres) {
+        const defGenres = getDefaultGenres();
+        const result = foundry.utils.isEmpty(rawGenres)
+            ? foundry.utils.deepClone(defGenres)
+            : foundry.utils.deepClone(rawGenres);
+
+        delete result.activeTab;
+
+        // Гарантируем наличие всех базовых жанров
+        for (const gKey of Object.keys(defGenres)) {
+            if (!result[gKey]) {
+                result[gKey] = foundry.utils.deepClone(defGenres[gKey]);
+            } else {
+                result[gKey].name = defGenres[gKey].name;
+                result[gKey].default = true;
+            }
+        }
+
+        // Нормализуем базовые и пользовательские жанры и их категории
+        for (const gKey of Object.keys(result)) {
+            const genre = result[gKey];
+            if (!genre || typeof genre !== "object") {
+                delete result[gKey];
+                continue;
+            }
+
+            const isDefaultGenre = Boolean(defGenres[gKey]);
+            genre.default = isDefaultGenre;
+
+            if (!isDefaultGenre && (!genre.name || !String(genre.name).trim())) {
+                genre.name = game.i18n.localize("KEXBORN.Genres.NewGenre");
+            }
+
+            genre.categories = genre.categories || {};
+            for (const cKey of Object.keys(genre.categories)) {
+                const cat = genre.categories[cKey];
+                if (!cat || typeof cat !== "object") {
+                    delete genre.categories[cKey];
+                    continue;
+                }
+                cat.default = (cat.default === true || cat.default === "true");
+                cat.hidden = (cat.hidden === true || cat.hidden === "true");
+            }
+        }
+
+        return result;
+    }
+
+    _extractGenresFromForm() {
+        const flatData = this._getSubmitData();
+        const expanded = foundry.utils.expandObject(flatData);
+        return this._normalizeGenres(expanded);
+    }
+
+    _refreshSheets() {
+        Object.values(ui.windows).forEach(app => {
+            if (app.actor && app.actor.type === "kexborn-world-manager.settlement") app.render(false);
+            if (app.item && app.item.type === "kexborn-world-manager.city-structure") app.render(false);
         });
     }
 
     getData() {
-        let savedData = game.settings.get("kexborn-world-manager", "genresData");
-        if (foundry.utils.isEmpty(savedData)) savedData = foundry.utils.deepClone(getDefaultGenres());
-        
+        const savedData = game.settings.get("kexborn-world-manager", "genresData");
+        const genres = this._normalizeGenres(savedData);
+        if (!this.activeTab || !genres[this.activeTab]) {
+            this.activeTab = "fantasy";
+        }
         return {
-            genres: savedData,
-            activeTab: this.activeTab || "fantasy"
+            genres,
+            activeTab: this.activeTab
         };
     }
 
@@ -195,11 +261,79 @@ class GenreSettingsApp extends FormApplication {
             html.find(`.genre-tab[data-tab="${this.activeTab}"]`).show();
         });
 
+        // Мгновенно обновляем название пользовательского жанра в выпадающем списке
+        html.find('.genre-name-input').on('input', ev => {
+            const genreId = $(ev.currentTarget).data("genre");
+            const val = ev.target.value.trim() || game.i18n.localize("KEXBORN.Genres.NewGenre");
+            html.find(`.genre-selector option[value="${genreId}"]`).text(val);
+        });
+
+        // Добавление своего жанра
+        html.find('.add-genre').click(async ev => {
+            ev.preventDefault();
+            const savedData = this._extractGenresFromForm();
+            const newGenreId = `custom_genre_${foundry.utils.randomID(6)}`;
+
+            savedData[newGenreId] = {
+                name: game.i18n.localize("KEXBORN.Genres.NewGenre"),
+                default: false,
+                categories: {
+                    "special": {
+                        label: game.i18n.localize("KEXBORN.Categories.Special"),
+                        default: true,
+                        hidden: false
+                    }
+                }
+            };
+
+            this.activeTab = newGenreId;
+            await game.settings.set("kexborn-world-manager", "genresData", savedData);
+            this._refreshSheets();
+            this.render(true);
+        });
+
+        // Удаление своего жанра (с подтверждением)
+        html.find('.delete-genre').click(async ev => {
+            ev.preventDefault();
+            const genreId = $(ev.currentTarget).data("genre");
+
+            const doDelete = async () => {
+                const savedData = this._extractGenresFromForm();
+                if (savedData[genreId] && !savedData[genreId].default) {
+                    delete savedData[genreId];
+                    this.activeTab = "fantasy";
+                    await game.settings.set("kexborn-world-manager", "genresData", savedData);
+                    this._refreshSheets();
+                    this.render(true);
+                }
+            };
+
+            const title = game.i18n.localize("KEXBORN.UI.Tooltips.DeleteGenre");
+            const content = `<p>${game.i18n.localize("KEXBORN.UI.Tooltips.DeleteGenreConfirm")}</p>`;
+            const DialogV2 = foundry.applications?.api?.DialogV2;
+
+            if (DialogV2) {
+                DialogV2.confirm({
+                    window: { title },
+                    content,
+                    yes: { callback: () => doDelete() },
+                    rejectClose: false
+                });
+            } else {
+                Dialog.confirm({
+                    title,
+                    content,
+                    yes: () => doDelete()
+                });
+            }
+        });
+
         html.find('.toggle-hide').click(async ev => {
+            ev.preventDefault();
             const btn = $(ev.currentTarget);
             const hiddenInput = btn.siblings('.hidden-flag');
             const isHidden = hiddenInput.val() === "true";
-            hiddenInput.val(!isHidden);
+            hiddenInput.val(!isHidden ? "true" : "false");
             
             if (!isHidden) {
                 btn.find('i').removeClass('fa-eye').addClass('fa-eye-slash').css("color", "#ff6b6b");
@@ -211,46 +345,48 @@ class GenreSettingsApp extends FormApplication {
         });
 
         html.find('.add-cat').click(async ev => {
+            ev.preventDefault();
             const genreId = $(ev.currentTarget).data("genre");
-            const savedData = await this._getSubmitData(); 
+            this.activeTab = genreId;
+            const savedData = this._extractGenresFromForm();
             
             const newCatId = `custom_${foundry.utils.randomID(6)}`;
-            savedData[genreId].categories[newCatId] = { label: game.i18n.localize("KEXBORN.Categories.NewCategory"), default: false, hidden: false };
+            savedData[genreId].categories[newCatId] = {
+                label: game.i18n.localize("KEXBORN.Categories.NewCategory"),
+                default: false,
+                hidden: false
+            };
             
             await game.settings.set("kexborn-world-manager", "genresData", savedData);
+            this._refreshSheets();
             this.render(true);
         });
 
         html.find('.delete-cat').click(async ev => {
+            ev.preventDefault();
             const genreId = $(ev.currentTarget).data("genre");
             const catId = $(ev.currentTarget).data("category");
-            const savedData = await this._getSubmitData();
+            this.activeTab = genreId;
+            const savedData = this._extractGenresFromForm();
             
-            delete savedData[genreId].categories[catId];
+            if (savedData[genreId]?.categories) {
+                delete savedData[genreId].categories[catId];
+            }
             await game.settings.set("kexborn-world-manager", "genresData", savedData);
+            this._refreshSheets();
             this.render(true);
         });
     }
 
     async _updateObject(event, formData) {
-        const expanded = foundry.utils.expandObject(formData);
-        
-        delete expanded.activeTab;
-        
-        const defGenres = getDefaultGenres();
-        for (let gKey in expanded) {
-            if (defGenres[gKey]) expanded[gKey].name = defGenres[gKey].name;
-        }
-        
+        const expanded = this._normalizeGenres(foundry.utils.expandObject(formData));
         await game.settings.set("kexborn-world-manager", "genresData", expanded);
-        Object.values(ui.windows).forEach(app => {
-            if (app.actor && app.actor.type === "kexborn-world-manager.settlement") app.render(false);
-        });
+        this._refreshSheets();
     }
 }
 
 Hooks.once("init", function() {
-    console.log("Kexborn World Manager | Инициализация v1.0.2 для Foundry v14...");
+    console.log("Kexborn World Manager | Инициализация для Foundry v14...");
 
     game.settings.register("kexborn-world-manager", "theme", {
         name: "KEXBORN.Settings.ThemeName",

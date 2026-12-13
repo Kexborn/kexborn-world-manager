@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi Grey",
       "ThemeUniversal": "Universal (Light)",
       "ThemeUniversalDark": "Universal (Dark)",
-      
+
       "InfraViewName": "Infrastructure Display",
       "InfraViewHint": "Choose how the structures tab will look in settlements.",
       "InfraViewList": "Classic List (drag and drop from folders)",
       "InfraViewTree": "Development Tree (interactive buttons)",
-      
+
       "EnableNpcsTabName": "Tab: Familiar Faces",
       "EnableNpcsTabHint": "Show the familiar faces tab in settlements.",
-      
+
       "EnableInfraTabName": "Tab: Infrastructure",
       "EnableInfraTabHint": "Show the structures tab in settlements.",
-      
+
       "ShowSettlementStatsName": "Settlement Stats",
       "ShowSettlementStatsHint": "Displays the block with Army, Law, Culture, etc. points on the settlement infrastructure tab.",
-      
+
       "EnableInfluenceTabName": "Tab: Influence",
       "EnableInfluenceTabHint": "Show the factions and organizations tab.",
-      
+
       "GenreMenuName": "Genres and Categories Editor",
       "GenreMenuLabel": "Open Editor",
-      "GenreMenuHint": "Customize the list of available structures for Fantasy, Sci-Fi, and Modern Day.",
+      "GenreMenuHint": "Customize the list of available structures for Fantasy, Sci-Fi, Modern Day, and custom genres.",
       "GenreMenuTitle": "Genres and Categories Settings"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "Cancel",
       "Success": "Migration complete! Faction Actors created: {created}. Settlements updated: {settlements}."
     },
-    
+
     "Genres": {
       "Fantasy": "Fantasy",
       "Modern": "Modern Day",
       "Scifi": "Sci-Fi",
-      "Universal": "Universal (Multi-genre)"
+      "Universal": "Universal (Multi-genre)",
+      "NewGenre": "New Genre"
     },
-    
+
     "Categories": {
       "Power": "Power & Law",
       "Cult": "Cult & Welfare",
@@ -82,7 +83,7 @@
       "Special": "Special",
       "NewCategory": "New Category"
     },
-    
+
     "Tabs": {
       "Description": "Description",
       "NPCs": "Familiar Faces",
@@ -93,7 +94,7 @@
       "Factions": "Factions",
       "Organizations": "Organizations"
     },
-    
+
     "Stats": {
       "Army": "Army",
       "Law": "Law",
@@ -107,18 +108,19 @@
       "Zeal": "Zeal",
       "Influence": "Influence"
     },
-    
+
     "OrgSubtypes": {
       "Title": "Organization Subtypes",
       "Strongmen": "Strongmen",
       "Agility": "Acrobats",
       "Sages": "Sages"
     },
-    
+
     "UI": {
       "Level": "LEVEL",
       "LevelNormal": "Level",
       "Genre": "Genre",
+      "GenreName": "Genre Name",
       "Category": "Category",
       "Priority": "Priority",
       "Features": "Features",
@@ -129,7 +131,7 @@
         "Replace": "Replace Image",
         "ShowPlayers": "Show to Players"
       },
-      
+
       "Placeholders": {
         "SettlementName": "Settlement Name",
         "OrganizationName": "Organization Name",
@@ -141,7 +143,7 @@
         "Link2": "Link 2",
         "Link3": "Link 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "Click to change image",
         "BannerMenuHint": "LMB - replace image | RMB - menu (show to players)",
@@ -154,29 +156,32 @@
         "Show": "Show",
         "Hide": "Hide",
         "DeleteForever": "Delete forever",
+        "DeleteGenre": "Delete genre",
+        "DeleteGenreConfirm": "Are you sure you want to delete this genre and all its categories?",
         "DefaultCategory": "Default category",
         "ChangePortrait": "Change actor portrait (for Image Hover)"
       },
-      
+
       "Notes": {
         "BonusesHint": "Specify which stats improve or decrease (you can enter negative numbers, e.g., -1).",
-        "GenreMenuDesc": "Here you can configure categories for each genre. Standard categories cannot be deleted, but they can be hidden.",
+        "GenreMenuDesc": "Here you can create custom genres and configure categories for each genre. Standard genres and categories cannot be deleted, but default categories can be hidden.",
         "PortraitHoverText1": "Actor Portrait (Image Hover):",
         "PortraitHoverText2": "Click the icon on the left to upload a transparent PNG.",
         "PortraitHoverText3": "This will replace the standard Foundry image when hovering over an invisible token."
       },
-      
+
       "Buttons": {
+        "AddGenre": "Add Genre",
         "AddCategory": "Add Custom Category",
         "SaveSettings": "Save Settings"
       },
-      
+
       "Table": {
         "CategoryName": "Category Name",
         "Actions": "Actions"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "Unlock the sheet to add objects.",
       "UnlockToEditInfra": "Unlock the sheet (lock icon) to modify infrastructure.",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "Build the required structures first!",
       "OriginalNotFound": "Original building not found in the world!"
     },
-    
+
     "Tree": {
       "Required": "Required:",
       "RequiredCityLevel": "Required city level:",

@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "科幻 灰色",
       "ThemeUniversal": "通用（明亮）",
       "ThemeUniversalDark": "通用（黑暗）",
-      
+
       "InfraViewName": "基础设施显示",
       "InfraViewHint": "选择定居点中建筑选项卡的显示方式。",
       "InfraViewList": "经典列表（从文件夹中拖放）",
       "InfraViewTree": "发展树（交互式按钮）",
-      
+
       "EnableNpcsTabName": "选项卡：熟面孔",
       "EnableNpcsTabHint": "在定居点中显示熟面孔选项卡。",
-      
+
       "EnableInfraTabName": "选项卡：基础设施",
       "EnableInfraTabHint": "在定居点中显示建筑选项卡。",
-      
+
       "ShowSettlementStatsName": "定居点统计",
       "ShowSettlementStatsHint": "在定居点的基础设施选项卡上显示包含军队、法律、文化等点数的区块。",
-      
+
       "EnableInfluenceTabName": "选项卡：影响力",
       "EnableInfluenceTabHint": "显示派系和组织选项卡。",
-      
+
       "GenreMenuName": "题材和类别编辑器",
       "GenreMenuLabel": "打开编辑器",
-      "GenreMenuHint": "自定义奇幻、科幻和现代可用建筑的列表。",
+      "GenreMenuHint": "自定义奇幻、科幻、现代及自定义题材可用建筑的列表。",
       "GenreMenuTitle": "题材和类别设置"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "取消",
       "Success": "迁移完成！已创建派系角色：{created}。已更新定居点：{settlements}。"
     },
-    
+
     "Genres": {
       "Fantasy": "奇幻",
       "Modern": "现代",
       "Scifi": "科幻",
-      "Universal": "通用（多题材）"
+      "Universal": "通用（多题材）",
+      "NewGenre": "新题材"
     },
-    
+
     "Categories": {
       "Power": "权力与法律",
       "Cult": "信仰与福利",
@@ -82,7 +83,7 @@
       "Special": "特殊",
       "NewCategory": "新类别"
     },
-    
+
     "Tabs": {
       "Description": "描述",
       "NPCs": "熟面孔",
@@ -93,7 +94,7 @@
       "Factions": "派系",
       "Organizations": "组织"
     },
-    
+
     "Stats": {
       "Army": "军队",
       "Law": "法律",
@@ -107,18 +108,19 @@
       "Zeal": "狂热",
       "Influence": "影响力"
     },
-    
+
     "OrgSubtypes": {
       "Title": "组织子类型",
       "Strongmen": "壮汉",
       "Agility": "杂技",
       "Sages": "智者"
     },
-    
+
     "UI": {
       "Level": "等级",
       "LevelNormal": "等级",
       "Genre": "题材",
+      "GenreName": "题材名称",
       "Category": "类别",
       "Priority": "优先级",
       "Features": "特征",
@@ -129,7 +131,7 @@
         "Replace": "更换图片",
         "ShowPlayers": "向玩家展示"
       },
-      
+
       "Placeholders": {
         "SettlementName": "定居点名称",
         "OrganizationName": "组织名称",
@@ -141,7 +143,7 @@
         "Link2": "链接 2",
         "Link3": "链接 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "点击更改图片",
         "BannerMenuHint": "左键 - 更换图片 | 右键 - 菜单（向玩家展示）",
@@ -154,29 +156,32 @@
         "Show": "显示",
         "Hide": "隐藏",
         "DeleteForever": "永久删除",
+        "DeleteGenre": "删除题材",
+        "DeleteGenreConfirm": "您确定要删除此题材及其所有类别吗？",
         "DefaultCategory": "默认类别",
         "ChangePortrait": "更改角色肖像（用于图片悬停 Image Hover）"
       },
-      
+
       "Notes": {
         "BonusesHint": "指定哪些统计数据会提高或降低（可以输入负数，例如 -1）。",
-        "GenreMenuDesc": "在这里您可以配置每个题材的类别。标准类别无法删除，但可以隐藏。",
+        "GenreMenuDesc": "在这里您可以创建自定义题材并配置每个题材的类别。标准题材和类别无法删除，但默认类别可以隐藏。",
         "PortraitHoverText1": "角色肖像（图片悬停）：",
         "PortraitHoverText2": "点击左侧图标上传透明PNG图片。",
         "PortraitHoverText3": "当鼠标悬停在隐形代币上时，这将取代Foundry的标准图像。"
       },
-      
+
       "Buttons": {
+        "AddGenre": "添加题材",
         "AddCategory": "添加自定义类别",
         "SaveSettings": "保存设置"
       },
-      
+
       "Table": {
         "CategoryName": "类别名称",
         "Actions": "操作"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "解锁角色卡以添加对象。",
       "UnlockToEditInfra": "解锁角色卡（锁形图标）以修改基础设施。",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "请先建造所需建筑！",
       "OriginalNotFound": "在世界中未找到原始建筑！"
     },
-    
+
     "Tree": {
       "Required": "需要：",
       "RequiredCityLevel": "需要城市等级：",

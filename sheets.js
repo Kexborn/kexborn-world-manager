@@ -3,9 +3,9 @@ const BaseItemSheet = foundry.appv1.sheets.ItemSheet;
 
 function getFallbackGenres() {
     return {
-        "fantasy": { name: game.i18n.localize("KEXBORN.Genres.Fantasy"), categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.Education") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } },
-        "modern": { name: game.i18n.localize("KEXBORN.Genres.Modern"), categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.EducationTech") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "military": { label: game.i18n.localize("KEXBORN.Categories.Military") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } },
-        "scifi": { name: game.i18n.localize("KEXBORN.Genres.Scifi"), categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.EducationTech") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "military": { label: game.i18n.localize("KEXBORN.Categories.Military") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } }
+        "fantasy": { name: game.i18n.localize("KEXBORN.Genres.Fantasy"), default: true, categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.Education") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } },
+        "modern": { name: game.i18n.localize("KEXBORN.Genres.Modern"), default: true, categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.EducationTech") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "military": { label: game.i18n.localize("KEXBORN.Categories.Military") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } },
+        "scifi": { name: game.i18n.localize("KEXBORN.Genres.Scifi"), default: true, categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.EducationTech") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "military": { label: game.i18n.localize("KEXBORN.Categories.Military") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } }
     };
 }
 
@@ -88,13 +88,15 @@ export class SettlementSheet extends BaseActorSheet {
         }
 
         context.availableGenres = {};
-        for (let key in genresConfig) context.availableGenres[key] = genresConfig[key].name;
+        for (let key in genresConfig) {
+            if (genresConfig[key]?.name) context.availableGenres[key] = genresConfig[key].name;
+        }
 
         let currentGenre = this.actor.system.genre || "fantasy";
         if (!genresConfig[currentGenre]) currentGenre = Object.keys(genresConfig)[0];
 
         context.infrastructure = [];
-        for (let [catId, catData] of Object.entries(genresConfig[currentGenre].categories)) {
+        for (let [catId, catData] of Object.entries(genresConfig[currentGenre].categories || {})) {
             if (!catData.hidden) {
                 context.infrastructure.push({ id: catId, label: catData.label, items: [] });
             }
@@ -126,7 +128,6 @@ export class SettlementSheet extends BaseActorSheet {
 
         for (let item of sortedItems) {
             if (item.type === "kexborn-world-manager.faction") {
-                // Поддержка ещё не мигрированных старых фракций-предметов
                 context.factions.push({
                     id: item.id,
                     name: item.name,
@@ -374,10 +375,8 @@ export class SettlementSheet extends BaseActorSheet {
     activateListeners(html) {
         super.activateListeners(html);
 
-        // ПКМ-меню на картинке поселения (Заменить / Показать игрокам)
         bindBannerContextMenu(this, html, "icons/svg/castle.svg");
 
-        // Открытие связанных документов доступно всем (даже при просмотре или заблокированном листе)
         html.find('.item-edit').on('click', async ev => {
             ev.preventDefault();
             ev.stopPropagation();
@@ -385,7 +384,6 @@ export class SettlementSheet extends BaseActorSheet {
             await this._openLinkedDoc(li);
         });
 
-        // Открытие карточки фракции/организации кликом ЛКМ по самой карточке на вкладке Влияние
         html.find('.influence-card').on('click', async ev => {
             if ($(ev.target).closest('a, input, button, select, .token-radio, .item-drag-handle').length) return;
             ev.preventDefault();
@@ -401,7 +399,6 @@ export class SettlementSheet extends BaseActorSheet {
 
         if (!this.isEditable) return;
 
-        // Ползунок влияния фракции (индивидуальный для каждого города)
         html.find('.influence-slider').on('input change', async ev => {
             ev.preventDefault();
             ev.stopPropagation();
@@ -426,7 +423,6 @@ export class SettlementSheet extends BaseActorSheet {
             }
         });
 
-        // Сортировка карточек актёров-фракций перетаскиванием (когда лист разблокирован)
         html.find('.faction-card[data-uuid]').on('dragover', ev => {
             if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) return;
             ev.preventDefault();
@@ -819,11 +815,13 @@ export class CityStructureSheet extends BaseItemSheet {
         }
         
         context.availableGenres = {
-            "universal": game.i18n.localize("KEXBORN.Genres.Universal"),
-            "fantasy": genresConfig.fantasy?.name || game.i18n.localize("KEXBORN.Genres.Fantasy"),
-            "modern": genresConfig.modern?.name || game.i18n.localize("KEXBORN.Genres.Modern"),
-            "scifi": genresConfig.scifi?.name || game.i18n.localize("KEXBORN.Genres.Scifi")
+            "universal": game.i18n.localize("KEXBORN.Genres.Universal")
         };
+        for (let key in genresConfig) {
+            if (genresConfig[key]?.name) {
+                context.availableGenres[key] = genresConfig[key].name;
+            }
+        }
 
         context.safeGenre = context.system.genre || "universal";
         if (!context.availableGenres[context.safeGenre]) context.safeGenre = "universal";
@@ -836,6 +834,9 @@ export class CityStructureSheet extends BaseItemSheet {
             let catData = genresConfig[context.safeGenre]?.categories || {};
             for (let [cKey, cData] of Object.entries(catData)) {
                 if (!cData.hidden) context.availableCategories[cKey] = cData.label;
+            }
+            if (foundry.utils.isEmpty(context.availableCategories)) {
+                context.availableCategories["special"] = game.i18n.localize("KEXBORN.Categories.Special");
             }
         }
         

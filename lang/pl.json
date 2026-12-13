@@ -28,27 +28,27 @@
       "ThemeScifiGrey": "Sci-Fi Szary",
       "ThemeUniversal": "Uniwersalny (Jasny)",
       "ThemeUniversalDark": "Uniwersalny (Ciemny)",
-      
+
       "InfraViewName": "Wyświetlanie infrastruktury",
       "InfraViewHint": "Wybierz, jak będzie wyglądać zakładka struktur w osadach.",
       "InfraViewList": "Klasyczna lista (przeciągnij i upuść z folderów)",
       "InfraViewTree": "Drzewo rozwoju (interaktywne przyciski)",
-      
+
       "EnableNpcsTabName": "Zakładka: Znajome twarze",
       "EnableNpcsTabHint": "Pokaż zakładkę znajomych twarzy w osadach.",
-      
+
       "EnableInfraTabName": "Zakładka: Infrastruktura",
       "EnableInfraTabHint": "Pokaż zakładkę struktur w osadach.",
-      
+
       "ShowSettlementStatsName": "Statystyki osady",
       "ShowSettlementStatsHint": "Wyświetla blok z punktami Armii, Prawa, Kultury itp. w zakładce infrastruktury osady.",
-      
+
       "EnableInfluenceTabName": "Zakładka: Wpływy",
       "EnableInfluenceTabHint": "Pokaż zakładkę frakcji i organizacji.",
-      
+
       "GenreMenuName": "Edytor gatunków i kategorii",
       "GenreMenuLabel": "Otwórz edytor",
-      "GenreMenuHint": "Dostosuj listę dostępnych struktur dla Fantasy, Sci-Fi i Czasów współczesnych.",
+      "GenreMenuHint": "Dostosuj listę dostępnych struktur dla Fantasy, Sci-Fi, Czasów współczesnych i własnych gatunków.",
       "GenreMenuTitle": "Ustawienia gatunków i kategorii"
     },
 
@@ -62,14 +62,15 @@
       "CancelButton": "Anuluj",
       "Success": "Migracja zakończona! Utworzeni Aktorzy Frakcji: {created}. Zaktualizowane osady: {settlements}."
     },
-    
+
     "Genres": {
       "Fantasy": "Fantasy",
       "Modern": "Czasy współczesne",
       "Scifi": "Sci-Fi",
-      "Universal": "Uniwersalny (Wielogatunkowy)"
+      "Universal": "Uniwersalny (Wielogatunkowy)",
+      "NewGenre": "Nowy gatunek"
     },
-    
+
     "Categories": {
       "Power": "Władza i Prawo",
       "Cult": "Kult i Dobrobyt",
@@ -82,7 +83,7 @@
       "Special": "Specjalne",
       "NewCategory": "Nowa kategoria"
     },
-    
+
     "Tabs": {
       "Description": "Opis",
       "NPCs": "Znajome twarze",
@@ -93,7 +94,7 @@
       "Factions": "Frakcje",
       "Organizations": "Organizacje"
     },
-    
+
     "Stats": {
       "Army": "Armia",
       "Law": "Prawo",
@@ -107,18 +108,19 @@
       "Zeal": "Zapał",
       "Influence": "Wpływ"
     },
-    
+
     "OrgSubtypes": {
       "Title": "Podtypy organizacji",
       "Strongmen": "Siłacze",
       "Agility": "Akrobaci",
       "Sages": "Mędrcy"
     },
-    
+
     "UI": {
       "Level": "POZIOM",
       "LevelNormal": "Poziom",
       "Genre": "Gatunek",
+      "GenreName": "Nazwa gatunku",
       "Category": "Kategoria",
       "Priority": "Priorytet",
       "Features": "Cechy",
@@ -129,7 +131,7 @@
         "Replace": "Zmień obraz",
         "ShowPlayers": "Pokaż graczom"
       },
-      
+
       "Placeholders": {
         "SettlementName": "Nazwa osady",
         "OrganizationName": "Nazwa organizacji",
@@ -141,7 +143,7 @@
         "Link2": "Powiązanie 2",
         "Link3": "Powiązanie 3"
       },
-      
+
       "Tooltips": {
         "ChangeBanner": "Kliknij, aby zmienić obraz",
         "BannerMenuHint": "LPM - zmień obraz | PPM - menu (pokaż graczom)",
@@ -154,29 +156,32 @@
         "Show": "Pokaż",
         "Hide": "Ukryj",
         "DeleteForever": "Usuń na zawsze",
+        "DeleteGenre": "Usuń gatunek",
+        "DeleteGenreConfirm": "Czy na pewno chcesz usunąć ten gatunek i wszystkie jego kategorie?",
         "DefaultCategory": "Kategoria domyślna",
         "ChangePortrait": "Zmień portret (dla Image Hover)"
       },
-      
+
       "Notes": {
         "BonusesHint": "Określ, które statystyki ulegają poprawie lub pogorszeniu (możesz wpisać liczby ujemne, np. -1).",
-        "GenreMenuDesc": "Tutaj możesz skonfigurować kategorie dla każdego gatunku. Standardowych kategorii nie można usunąć, ale można je ukryć.",
+        "GenreMenuDesc": "Tutaj możesz tworzyć własne gatunki i konfigurować kategorie dla każdego gatunku. Standardowych gatunków i kategorii nie można usunąć, ale domyślne kategorie można ukryć.",
         "PortraitHoverText1": "Portret aktora (Image Hover):",
         "PortraitHoverText2": "Kliknij ikonę po lewej stronie, aby przesłać przezroczysty plik PNG.",
         "PortraitHoverText3": "Zastąpi to standardowy obraz Foundry po najechaniu kursorem na niewidzialny token."
       },
-      
+
       "Buttons": {
+        "AddGenre": "Dodaj gatunek",
         "AddCategory": "Dodaj własną kategorię",
         "SaveSettings": "Zapisz ustawienia"
       },
-      
+
       "Table": {
         "CategoryName": "Nazwa kategorii",
         "Actions": "Akcje"
       }
     },
-    
+
     "Notifications": {
       "UnlockToEdit": "Odblokuj kartę, aby dodawać obiekty.",
       "UnlockToEditInfra": "Odblokuj kartę (ikona kłódki), aby modyfikować infrastrukturę.",
@@ -189,7 +194,7 @@
       "BuildPrerequisitesFirst": "Najpierw zbuduj wymagane struktury!",
       "OriginalNotFound": "Nie znaleziono oryginalnego budynku w świecie!"
     },
-    
+
     "Tree": {
       "Required": "Wymagane:",
       "RequiredCityLevel": "Wymagany poziom miasta:",
