@@ -34,6 +34,13 @@
                         </select>
                     </div>
                 </div>
+
+                {{#unless isUniversal}}
+                <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px;" title="{{localize 'KEXBORN.UI.Tooltips.CrossGenreSpecialHint'}}">
+                    <input type="checkbox" id="kbm-cross-genre-{{item.id}}" name="system.crossGenreSpecial" {{checked system.crossGenreSpecial}} style="margin: 0; cursor: pointer;"/>
+                    <label for="kbm-cross-genre-{{item.id}}" style="font-size: 12px; font-weight: bold; cursor: pointer;">{{localize 'KEXBORN.UI.CrossGenreSpecial'}}</label>
+                </div>
+                {{/unless}}
                 
                 <div style="display: flex; flex-direction: row; align-items: center; gap: 10px; margin-top: 10px; border-top: 1px dashed var(--kbm-border-subtle); padding-top: 10px;">
                     <label style="font-weight: bold; font-size: 10px; text-transform: uppercase; color: var(--kbm-text-muted); flex: 0 0 auto; line-height: 1.1; max-width: 120px;">

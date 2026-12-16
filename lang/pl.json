@@ -14,6 +14,10 @@
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "Wersja modułu",
+      "FeedbackLabel": "do zgłaszania błędów, sugestii i opinii",
+      "BoostyLabel": "wesprzyj rozwój na Boosty",
+
       "ThemeName": "Motyw",
       "ThemeHint": "Wybierz styl wizualny dla kart (dotyczy wszystkich graczy).",
       "ThemeDND": "Klasyczny (Jasny)",
@@ -125,7 +129,15 @@
       "Priority": "Priorytet",
       "Features": "Cechy",
       "SettlementGenre": "Gatunek osady:",
+      "CrossGenreSpecial": "Międzygatunkowa kategoria «Specjalne»",
       "RequiredStructures": "Wymagane struktury\n(Powiązania drzewa):",
+
+      "ClearInfraDialog": {
+        "Title": "Wyczyść infrastrukturę",
+        "ConfirmText": "Czy na pewno chcesz wyczyścić infrastrukturę osady?",
+        "Yes": "Tak",
+        "No": "Nie"
+      },
 
       "BannerMenu": {
         "Replace": "Zmień obraz",
@@ -153,6 +165,8 @@
         "StructureLevel": "Poziom struktury",
         "PriorityHint": "Im mniejsza liczba, tym wyżej znajduje się budynek (0 - na samej górze)",
         "GenreChangeHint": "(Zmiana gatunku zmieni listę dostępnych kategorii)",
+        "CrossGenreSpecialHint": "We własnym gatunku pozostaje w swojej kategorii, a we wszystkich innych gatunkach pojawia się w kategorii «Specjalne».",
+        "ClearInfrastructure": "Usuń wszystkie wybudowane struktury w tej osadzie",
         "Show": "Pokaż",
         "Hide": "Ukryj",
         "DeleteForever": "Usuń na zawsze",
@@ -173,7 +187,8 @@
       "Buttons": {
         "AddGenre": "Dodaj gatunek",
         "AddCategory": "Dodaj własną kategorię",
-        "SaveSettings": "Zapisz ustawienia"
+        "SaveSettings": "Zapisz ustawienia",
+        "ClearInfrastructure": "Wyczyść infrastrukturę"
       },
 
       "Table": {
@@ -192,7 +207,9 @@
       "LevelTooHigh": "Nie można zbudować! Poziom budynku ({itemLvl}) jest wyższy niż poziom miasta ({cityLvl}).",
       "OnlyFeaturesAllowed": "Do organizacji możesz dodawać tylko Cechy!",
       "BuildPrerequisitesFirst": "Najpierw zbuduj wymagane struktury!",
-      "OriginalNotFound": "Nie znaleziono oryginalnego budynku w świecie!"
+      "OriginalNotFound": "Nie znaleziono oryginalnego budynku w świecie!",
+      "InfraCleared": "Infrastruktura osady została wyczyszczona.",
+      "InfraAlreadyEmpty": "W tej osadzie nie ma wybudowanych struktur."
     },
 
     "Tree": {

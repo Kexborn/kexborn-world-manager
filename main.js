@@ -1,6 +1,13 @@
 import { SpecialPlaceData, SettlementData, FactionData, FactionActorData, OrganizationData, CityStructureData, OrganizationFeatureData } from "./data.js";
 import { SettlementSheet, FactionSheet, FactionActorSheet, OrganizationSheet, CityStructureSheet, OrganizationFeatureSheet, SpecialPlaceSheet } from "./sheets.js";
 
+function localizeIfKey(value) {
+    if (typeof value === "string" && value.startsWith("KEXBORN.")) {
+        return game.i18n.localize(value);
+    }
+    return value;
+}
+
 // --- БАЗА ЖАНРОВ ПО УМОЛЧАНИЮ ---
 function getDefaultGenres() {
     return {
@@ -91,13 +98,11 @@ async function migrateFactionsToActors() {
         return created;
     };
 
-    // 1. Копируем все фракции из боковой панели Предметов в Актеры (исходные предметы не трогаем)
     const worldFactionItems = game.items.filter(i => i.type === "kexborn-world-manager.faction");
     for (const item of worldFactionItems) {
         await findOrCreateFactionActor(item);
     }
 
-    // 2. Автоматически заменяем встроенные фракции-предметы внутри поселений на новых Актеров с сохранением влияния
     const settlements = game.actors.filter(a => a.type === "kexborn-world-manager.settlement");
     for (const settlement of settlements) {
         const legacyItems = settlement.items
@@ -208,8 +213,11 @@ class GenreSettingsApp extends FormApplication {
             const isDefaultGenre = Boolean(defGenres[gKey]);
             genre.default = isDefaultGenre;
 
-            if (!isDefaultGenre && (!genre.name || !String(genre.name).trim())) {
-                genre.name = game.i18n.localize("KEXBORN.Genres.NewGenre");
+            if (!isDefaultGenre) {
+                genre.name = localizeIfKey(genre.name);
+                if (!genre.name || !String(genre.name).trim()) {
+                    genre.name = game.i18n.localize("KEXBORN.Genres.NewGenre");
+                }
             }
 
             genre.categories = genre.categories || {};
@@ -219,6 +227,7 @@ class GenreSettingsApp extends FormApplication {
                     delete genre.categories[cKey];
                     continue;
                 }
+                cat.label = localizeIfKey(cat.label);
                 cat.default = (cat.default === true || cat.default === "true");
                 cat.hidden = (cat.hidden === true || cat.hidden === "true");
             }
@@ -261,14 +270,12 @@ class GenreSettingsApp extends FormApplication {
             html.find(`.genre-tab[data-tab="${this.activeTab}"]`).show();
         });
 
-        // Мгновенно обновляем название пользовательского жанра в выпадающем списке
         html.find('.genre-name-input').on('input', ev => {
             const genreId = $(ev.currentTarget).data("genre");
             const val = ev.target.value.trim() || game.i18n.localize("KEXBORN.Genres.NewGenre");
             html.find(`.genre-selector option[value="${genreId}"]`).text(val);
         });
 
-        // Добавление своего жанра
         html.find('.add-genre').click(async ev => {
             ev.preventDefault();
             const savedData = this._extractGenresFromForm();
@@ -292,7 +299,6 @@ class GenreSettingsApp extends FormApplication {
             this.render(true);
         });
 
-        // Удаление своего жанра (с подтверждением)
         html.find('.delete-genre').click(async ev => {
             ev.preventDefault();
             const genreId = $(ev.currentTarget).data("genre");
@@ -386,7 +392,7 @@ class GenreSettingsApp extends FormApplication {
 }
 
 Hooks.once("init", function() {
-    console.log("Kexborn World Manager | Инициализация для Foundry v14...");
+    console.log("Kexborn World Manager | Инициализация для Foundry v13+...");
 
     game.settings.register("kexborn-world-manager", "theme", {
         name: "KEXBORN.Settings.ThemeName",
@@ -499,9 +505,69 @@ Hooks.once("init", function() {
         restricted: true
     });
 
+    // ВАЖНО: default: {} чтобы переводы не сохранялись сырыми ключами до загрузки i18n
     game.settings.register("kexborn-world-manager", "genresData", {
-        scope: "world", config: false, type: Object, default: getDefaultGenres()
+        scope: "world", config: false, type: Object, default: {}
     });
+});
+
+// Инфоблок с версией модуля, почтой и Boosty в окне настроек
+// Инфоблок с версией модуля, почтой, Boosty и ссылкой на README_LANGUAGES.txt в окне настроек
+Hooks.on("renderSettingsConfig", (app, html) => {
+    const root = html instanceof HTMLElement ? html : html[0];
+    if (!root || root.querySelector(".kbm-settings-info")) return;
+
+    const moduleData = game.modules.get("kexborn-world-manager");
+    const version = moduleData?.version || "1.0.4";
+    const readmeUrl = foundry.utils.getRoute
+        ? foundry.utils.getRoute("modules/kexborn-world-manager/README_LANGUAGES.txt")
+        : "modules/kexborn-world-manager/README_LANGUAGES.txt";
+
+    const infoBox = document.createElement("div");
+    infoBox.className = "kbm-settings-info";
+    infoBox.style.cssText = "padding: 10px 12px; margin: 6px 0 12px 0; border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 6px; background: rgba(128, 128, 128, 0.12); font-size: 13px; line-height: 1.5;";
+    infoBox.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(128, 128, 128, 0.25);">
+            <strong style="font-size: 14px;">Kexborn World Manager</strong>
+            <span style="padding: 2px 8px; border-radius: 4px; background: rgba(128, 128, 128, 0.25); font-weight: bold; font-size: 12px;">${game.i18n.localize("KEXBORN.Settings.ModuleVersion")}: v${version}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div>
+                <i class="fas fa-envelope" style="width: 18px; text-align: center;"></i>
+                <a href="mailto:kexborn@mail.ru" style="font-weight: bold; text-decoration: underline;">kexborn@mail.ru</a>
+                — ${game.i18n.localize("KEXBORN.Settings.FeedbackLabel")}
+            </div>
+            <div>
+                <i class="fas fa-heart" style="width: 18px; text-align: center; color: #f15f2c;"></i>
+                <a href="https://boosty.to/kexborn" target="_blank" rel="noopener noreferrer" style="font-weight: bold; text-decoration: underline;">https://boosty.to/kexborn</a>
+                — ${game.i18n.localize("KEXBORN.Settings.BoostyLabel")}
+            </div>
+        </div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(128, 128, 128, 0.35);">
+            <a href="${readmeUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(128, 128, 128, 0.5); background: rgba(128, 128, 128, 0.2); color: inherit; text-decoration: none; font-weight: bold; font-size: 12px;">
+                <i class="fas fa-globe"></i>
+                Additional Languages (DE, FR, ES, IT, PT, PL, JA, ZH) — README
+            </a>
+        </div>
+    `;
+
+    const section = root.querySelector(
+        'section[data-category="kexborn-world-manager"], section[data-tab="kexborn-world-manager"], .category[data-category="kexborn-world-manager"]'
+    );
+    if (section) {
+        const header = section.querySelector("h2, h3, .module-header");
+        if (header) header.after(infoBox);
+        else section.prepend(infoBox);
+        return;
+    }
+
+    const firstControl = root.querySelector(
+        '[name^="kexborn-world-manager."], [data-setting-id^="kexborn-world-manager."], button[data-key^="kexborn-world-manager."]'
+    );
+    const firstGroup = firstControl?.closest(".form-group");
+    if (firstGroup) {
+        firstGroup.before(infoBox);
+    }
 });
 
 function refreshLinkedSettlements(actor) {
@@ -524,3 +590,12 @@ function refreshLinkedSettlements(actor) {
 
 Hooks.on("updateActor", (actor) => refreshLinkedSettlements(actor));
 Hooks.on("deleteActor", (actor) => refreshLinkedSettlements(actor));
+
+// Обновляем открытые листы поселений при редактировании сооружений в мире
+Hooks.on("updateItem", (item) => {
+    if (item.type === "kexborn-world-manager.city-structure" && !item.parent) {
+        Object.values(ui.windows).forEach(app => {
+            if (app.actor && app.actor.type === "kexborn-world-manager.settlement") app.render(false);
+        });
+    }
+});

@@ -8,56 +8,60 @@
     },
     "Item": {
       "kexborn-world-manager.faction": "Fraktion (Veraltet)",
-      "kexborn-world-manager.city-structure": "Stadtstruktur",
+      "kexborn-world-manager.city-structure": "Stadtgebäude",
       "kexborn-world-manager.organization-feature": "Organisationsmerkmal"
     }
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "Modulversion",
+      "FeedbackLabel": "für Fehlerberichte, Vorschläge und Feedback",
+      "BoostyLabel": "Entwicklung auf Boosty unterstützen",
+
       "ThemeName": "Design",
-      "ThemeHint": "Wählen Sie den visuellen Stil für die Bögen (gilt für alle Spieler).",
+      "ThemeHint": "Wähle den visuellen Stil für die Bögen (gilt für alle Spieler).",
       "ThemeDND": "Klassisch (Hell)",
       "ThemeDNDDark": "Klassisch (Dunkel)",
       "ThemeDark": "Dark Fantasy",
-      "ThemeScifiLightBlue": "Sci-Fi Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
-      "ThemeScifiRed": "Sci-Fi Red",
-      "ThemeScifiGreen": "Sci-Fi Green",
+      "ThemeScifiLightBlue": "Sci-Fi Hellblau",
+      "ThemeScifiDarkBlue": "Sci-Fi Dunkelblau",
+      "ThemeScifiRed": "Sci-Fi Rot",
+      "ThemeScifiGreen": "Sci-Fi Grün",
       "ThemeScifiOrange": "Sci-Fi Orange",
-      "ThemeScifiViolet": "Sci-Fi Violet",
-      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeScifiViolet": "Sci-Fi Violett",
+      "ThemeScifiGrey": "Sci-Fi Grau",
       "ThemeUniversal": "Universal (Hell)",
       "ThemeUniversalDark": "Universal (Dunkel)",
 
-      "InfraViewName": "Infrastruktur-Anzeige",
-      "InfraViewHint": "Wählen Sie, wie der Struktur-Reiter in Siedlungen aussehen soll.",
+      "InfraViewName": "Infrastruktur-Ansicht",
+      "InfraViewHint": "Wähle, wie der Gebäude-Tab in Siedlungen dargestellt wird.",
       "InfraViewList": "Klassische Liste (Drag & Drop aus Ordnern)",
       "InfraViewTree": "Entwicklungsbaum (interaktive Schaltflächen)",
 
-      "EnableNpcsTabName": "Reiter: Bekannte Gesichter",
-      "EnableNpcsTabHint": "Zeigt den Reiter für bekannte Gesichter in Siedlungen an.",
+      "EnableNpcsTabName": "Tab: Bekannte Gesichter",
+      "EnableNpcsTabHint": "Zeigt den Tab für bekannte Gesichter in Siedlungen an.",
 
-      "EnableInfraTabName": "Reiter: Infrastruktur",
-      "EnableInfraTabHint": "Zeigt den Struktur-Reiter in Siedlungen an.",
+      "EnableInfraTabName": "Tab: Infrastruktur",
+      "EnableInfraTabHint": "Zeigt den Gebäude-Tab in Siedlungen an.",
 
-      "ShowSettlementStatsName": "Siedlungsstatistiken",
-      "ShowSettlementStatsHint": "Zeigt den Block mit Armee-, Gesetz-, Kulturpunkten usw. auf dem Infrastruktur-Reiter der Siedlung an.",
+      "ShowSettlementStatsName": "Siedlungswerte",
+      "ShowSettlementStatsHint": "Zeigt den Block mit Punkten für Armee, Gesetz, Kultur usw. im Infrastruktur-Tab der Siedlung an.",
 
-      "EnableInfluenceTabName": "Reiter: Einfluss",
-      "EnableInfluenceTabHint": "Zeigt den Fraktionen- und Organisationen-Reiter an.",
+      "EnableInfluenceTabName": "Tab: Einfluss",
+      "EnableInfluenceTabHint": "Zeigt den Tab für Fraktionen und Organisationen an.",
 
-      "GenreMenuName": "Genres und Kategorien-Editor",
+      "GenreMenuName": "Genre- & Kategorien-Editor",
       "GenreMenuLabel": "Editor öffnen",
-      "GenreMenuHint": "Passen Sie die Liste der verfügbaren Strukturen für Fantasy, Sci-Fi, die moderne Zeit und eigene Genres an.",
-      "GenreMenuTitle": "Einstellungen für Genres und Kategorien"
+      "GenreMenuHint": "Passe die Liste verfügbarer Gebäude für Fantasy, Sci-Fi, Moderne und eigene Genres an.",
+      "GenreMenuTitle": "Genre- & Kategorien-Einstellungen"
     },
 
     "Migration": {
       "MenuName": "Fraktionen zu Akteuren migrieren",
       "MenuLabel": "Fraktionen kopieren",
-      "MenuHint": "Kopiert alte Fraktions-Gegenstände in Akteure und ersetzt sie automatisch in Siedlungen unter Beibehaltung des Einflusses. Die ursprünglichen Gegenstände bleiben erhalten.",
+      "MenuHint": "Kopiert alte Fraktions-Gegenstände zu Akteuren und ersetzt sie automatisch in Siedlungen unter Beibehaltung des Einflusses. Ursprüngliche Gegenstände werden nicht gelöscht.",
       "Title": "Fraktionen von Gegenständen zu Akteuren migrieren",
-      "ConfirmText": "Alle alten Fraktions-Gegenstände in Akteure kopieren und sie automatisch in bestehenden Siedlungen unter Beibehaltung ihrer Einflusswerte ersetzen? Die ursprünglichen Fraktions-Gegenstände werden nicht gelöscht.",
+      "ConfirmText": "Alle alten Fraktions-Gegenstände zu Akteuren kopieren und in bestehenden Siedlungen unter Beibehaltung der Einflusswerte automatisch ersetzen? Ursprüngliche Fraktions-Gegenstände werden nicht gelöscht.",
       "RunButton": "Migrieren",
       "CancelButton": "Abbrechen",
       "Success": "Migration abgeschlossen! Erstellte Fraktions-Akteure: {created}. Aktualisierte Siedlungen: {settlements}."
@@ -65,9 +69,9 @@
 
     "Genres": {
       "Fantasy": "Fantasy",
-      "Modern": "Moderne Zeit",
+      "Modern": "Moderne",
       "Scifi": "Sci-Fi",
-      "Universal": "Universal (Multi-Genre)",
+      "Universal": "Universal (Genreübergreifend)",
       "NewGenre": "Neues Genre"
     },
 
@@ -80,7 +84,7 @@
       "Industry": "Industrie",
       "Trade": "Handel & Logistik",
       "Military": "Militär & Krieg",
-      "Special": "Besondere",
+      "Special": "Besonderes",
       "NewCategory": "Neue Kategorie"
     },
 
@@ -89,7 +93,7 @@
       "NPCs": "Bekannte Gesichter",
       "Infrastructure": "Infrastruktur",
       "Influence": "Einfluss",
-      "Stats": "Statistiken",
+      "Stats": "Werte",
       "Bonuses": "Boni",
       "Factions": "Fraktionen",
       "Organizations": "Organisationen"
@@ -110,10 +114,10 @@
     },
 
     "OrgSubtypes": {
-      "Title": "Organisationstypen",
+      "Title": "Organisations-Untertypen",
       "Strongmen": "Kraftprotze",
       "Agility": "Akrobaten",
-      "Sages": "Gelehrte"
+      "Sages": "Weise"
     },
 
     "UI": {
@@ -124,8 +128,16 @@
       "Category": "Kategorie",
       "Priority": "Priorität",
       "Features": "Merkmale",
-      "SettlementGenre": "Siedlungsgenre:",
-      "RequiredStructures": "Benötigte Strukturen\n(Baum-Verknüpfungen):",
+      "SettlementGenre": "Genre der Siedlung:",
+      "CrossGenreSpecial": "Genreübergreifende Kategorie «Besonderes»",
+      "RequiredStructures": "Erforderliche Gebäude\n(Baum-Verknüpfungen):",
+
+      "ClearInfraDialog": {
+        "Title": "Infrastruktur leeren",
+        "ConfirmText": "Bist du sicher, dass du die Infrastruktur der Siedlung leeren möchtest?",
+        "Yes": "Ja",
+        "No": "Nein"
+      },
 
       "BannerMenu": {
         "Replace": "Bild ersetzen",
@@ -136,7 +148,7 @@
         "SettlementName": "Name der Siedlung",
         "OrganizationName": "Name der Organisation",
         "FactionName": "Name der Fraktion",
-        "StructureName": "Name der Struktur",
+        "StructureName": "Name des Gebäudes",
         "FeatureName": "Name des Merkmals",
         "SpecialPlaceName": "Name des besonderen Ortes",
         "Link1": "Verknüpfung 1",
@@ -146,34 +158,37 @@
 
       "Tooltips": {
         "ChangeBanner": "Klicken, um das Bild zu ändern",
-        "BannerMenuHint": "LMB - Bild ersetzen | RMB - Menü (Spielern zeigen)",
+        "BannerMenuHint": "LMT - Bild ersetzen | RMT - Menü (Spielern zeigen)",
         "LockToggle": "Bearbeitungssperre umschalten",
         "RemoveFromCity": "Aus der Stadt entfernen",
         "Remove": "Entfernen",
-        "StructureLevel": "Strukturniveau",
-        "PriorityHint": "Je niedriger die Zahl, desto höher das Gebäude (0 - ganz oben)",
-        "GenreChangeHint": "(Ein Wechsel des Genres ändert die Liste der verfügbaren Kategorien)",
+        "StructureLevel": "Gebäudestufe",
+        "PriorityHint": "Je kleiner die Zahl, desto weiter oben steht das Gebäude (0 - ganz oben)",
+        "GenreChangeHint": "(Das Ändern des Genres ändert die Liste der verfügbaren Kategorien)",
+        "CrossGenreSpecialHint": "Bleibt im eigenen Genre in seiner Kategorie und erscheint in allen anderen Genres unter «Besonderes».",
+        "ClearInfrastructure": "Alle errichteten Gebäude in dieser Siedlung entfernen",
         "Show": "Anzeigen",
-        "Hide": "Verbergen",
-        "DeleteForever": "Für immer löschen",
+        "Hide": "Ausblenden",
+        "DeleteForever": "Endgültig löschen",
         "DeleteGenre": "Genre löschen",
-        "DeleteGenreConfirm": "Sind Sie sicher, dass Sie dieses Genre und alle zugehörigen Kategorien löschen möchten?",
+        "DeleteGenreConfirm": "Möchtest du dieses Genre und alle zugehörigen Kategorien wirklich löschen?",
         "DefaultCategory": "Standardkategorie",
         "ChangePortrait": "Akteursporträt ändern (für Image Hover)"
       },
 
       "Notes": {
-        "BonusesHint": "Geben Sie an, welche Werte sich verbessern oder verschlechtern (Sie können negative Zahlen wie -1 eingeben).",
-        "GenreMenuDesc": "Hier können Sie eigene Genres erstellen und Kategorien für jedes Genre konfigurieren. Standardgenres und -kategorien können nicht gelöscht, Standardkategorien aber ausgeblendet werden.",
-        "PortraitHoverText1": "Akteursporträt (Image Hover):",
-        "PortraitHoverText2": "Klicken Sie auf das Symbol links, um ein transparentes PNG hochzuladen.",
-        "PortraitHoverText3": "Dies ersetzt das Standard-Foundry-Bild beim Darüberschweben über einen unsichtbaren Token."
+        "BonusesHint": "Gib an, welche Werte steigen oder sinken (negative Zahlen wie -1 sind möglich).",
+        "GenreMenuDesc": "Hier kannst du eigene Genres erstellen und Kategorien für jedes Genre konfigurieren. Standard-Genres und -Kategorien können nicht gelöscht, aber Standardkategorien können ausgeblendet werden.",
+        "PortraitHoverText1": "Akteursporträt (für Image Hover):",
+        "PortraitHoverText2": "Klicke auf das Symbol links, um ein transparentes PNG hochzuladen.",
+        "PortraitHoverText3": "Dies ersetzt das Standardbild von Foundry, wenn der Mauszeiger über einen unsichtbaren Token bewegt wird."
       },
 
       "Buttons": {
         "AddGenre": "Genre hinzufügen",
         "AddCategory": "Eigene Kategorie hinzufügen",
-        "SaveSettings": "Einstellungen speichern"
+        "SaveSettings": "Einstellungen speichern",
+        "ClearInfrastructure": "Infrastruktur leeren"
       },
 
       "Table": {
@@ -183,23 +198,25 @@
     },
 
     "Notifications": {
-      "UnlockToEdit": "Entsperren Sie den Bogen, um Objekte hinzuzufügen.",
-      "UnlockToEditInfra": "Entsperren Sie den Bogen (Schloss-Symbol), um die Infrastruktur zu ändern.",
-      "OrgAlreadyAdded": "Organisation wurde bereits hinzugefügt.",
-      "FactionAlreadyAdded": "Fraktion wurde bereits hinzugefügt.",
-      "NpcAlreadyAdded": "Charakter wurde bereits hinzugefügt.",
-      "AlreadyAdded": "\"{name}\" ist bereits hinzugefügt!",
-      "LevelTooHigh": "Bauen nicht möglich! Das Gebäudelevel ({itemLvl}) ist höher als das Stadtlevel ({cityLvl}).",
-      "OnlyFeaturesAllowed": "Sie können einer Organisation nur Merkmale hinzufügen!",
-      "BuildPrerequisitesFirst": "Bauen Sie zuerst die erforderlichen Strukturen!",
-      "OriginalNotFound": "Originalgebäude nicht in der Welt gefunden!"
+      "UnlockToEdit": "Entsperre den Bogen, um Objekte hinzuzufügen.",
+      "UnlockToEditInfra": "Entsperre den Bogen (Schloss-Symbol), um die Infrastruktur zu bearbeiten.",
+      "OrgAlreadyAdded": "Die Organisation wurde bereits hinzugefügt.",
+      "FactionAlreadyAdded": "Die Fraktion wurde bereits hinzugefügt.",
+      "NpcAlreadyAdded": "Der Charakter wurde bereits hinzugefügt.",
+      "AlreadyAdded": "„{name}“ wurde bereits hinzugefügt!",
+      "LevelTooHigh": "Bau nicht möglich! Die Gebäudestufe ({itemLvl}) ist höher als die Stadtstufe ({cityLvl}).",
+      "OnlyFeaturesAllowed": "Einer Organisation können nur Merkmale hinzugefügt werden!",
+      "BuildPrerequisitesFirst": "Errichte zuerst die erforderlichen Gebäude!",
+      "OriginalNotFound": "Originalgebäude wurde in der Welt nicht gefunden!",
+      "InfraCleared": "Die Infrastruktur der Siedlung wurde geleert.",
+      "InfraAlreadyEmpty": "In dieser Siedlung gibt es keine errichteten Gebäude."
     },
 
     "Tree": {
-      "Required": "Benötigt:",
-      "RequiredCityLevel": "Benötigtes Stadtlevel:",
+      "Required": "Erforderlich:",
+      "RequiredCityLevel": "Erforderliche Stadtstufe:",
       "CurrentLevel": "Aktuell:",
-      "ControlsHint": "LMB - bauen/abreißen<br/>RMB - Details öffnen"
+      "ControlsHint": "LMT - bauen/abreißen<br/>RMT - Details öffnen"
     }
   }
 }

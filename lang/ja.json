@@ -14,6 +14,10 @@
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "モジュールバージョン",
+      "FeedbackLabel": "バグ報告、提案、フィードバック用",
+      "BoostyLabel": "Boostyで開発を支援する",
+
       "ThemeName": "テーマ",
       "ThemeHint": "シートの視覚スタイルを選択します（全プレイヤーに適用されます）。",
       "ThemeDND": "クラシック（ライト）",
@@ -125,7 +129,15 @@
       "Priority": "優先度",
       "Features": "特徴",
       "SettlementGenre": "居住地のジャンル：",
+      "CrossGenreSpecial": "全ジャンル共通「特別」カテゴリ",
       "RequiredStructures": "必要な施設\n（ツリーリンク）：",
+
+      "ClearInfraDialog": {
+        "Title": "インフラをクリア",
+        "ConfirmText": "居住地のインフラを本当にクリアしますか？",
+        "Yes": "はい",
+        "No": "いいえ"
+      },
 
       "BannerMenu": {
         "Replace": "画像を変更",
@@ -153,6 +165,8 @@
         "StructureLevel": "施設レベル",
         "PriorityHint": "数字が小さいほど施設が上に配置されます（0 - 最上部）",
         "GenreChangeHint": "（ジャンルを変更すると利用可能なカテゴリのリストが変わります）",
+        "CrossGenreSpecialHint": "自身のジャンルでは元のカテゴリに留まり、他のすべてのジャンルでは「特別」カテゴリに表示されます。",
+        "ClearInfrastructure": "この居住地に建設されたすべての施設を削除",
         "Show": "表示",
         "Hide": "非表示",
         "DeleteForever": "完全に削除",
@@ -173,7 +187,8 @@
       "Buttons": {
         "AddGenre": "ジャンルを追加",
         "AddCategory": "独自のカテゴリを追加",
-        "SaveSettings": "設定を保存"
+        "SaveSettings": "設定を保存",
+        "ClearInfrastructure": "インフラをクリア"
       },
 
       "Table": {
@@ -192,7 +207,9 @@
       "LevelTooHigh": "建設できません！建物のレベル（{itemLvl}）が都市のレベル（{cityLvl}）より高いです。",
       "OnlyFeaturesAllowed": "組織には「特徴」のみを追加できます！",
       "BuildPrerequisitesFirst": "まず必要な施設を建設してください！",
-      "OriginalNotFound": "ワールド内に元の建物が見つかりません！"
+      "OriginalNotFound": "ワールド内に元の建物が見つかりません！",
+      "InfraCleared": "居住地のインフラをクリアしました。",
+      "InfraAlreadyEmpty": "この居住地には建設済みの施設がありません。"
     },
 
     "Tree": {

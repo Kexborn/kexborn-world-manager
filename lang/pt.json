@@ -14,6 +14,10 @@
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "Versão do módulo",
+      "FeedbackLabel": "para relatórios de bugs, sugestões e feedback",
+      "BoostyLabel": "apoiar o desenvolvimento no Boosty",
+
       "ThemeName": "Tema",
       "ThemeHint": "Selecione o estilo visual para as fichas (aplica-se a todos os jogadores).",
       "ThemeDND": "Clássico (Claro)",
@@ -125,7 +129,15 @@
       "Priority": "Prioridade",
       "Features": "Características",
       "SettlementGenre": "Gênero do Assentamento:",
+      "CrossGenreSpecial": "Categoria transversal «Especiais»",
       "RequiredStructures": "Estruturas necessárias\n(Links da árvore):",
+
+      "ClearInfraDialog": {
+        "Title": "Limpar infraestrutura",
+        "ConfirmText": "Tem certeza de que deseja limpar a infraestrutura do assentamento?",
+        "Yes": "Sim",
+        "No": "Não"
+      },
 
       "BannerMenu": {
         "Replace": "Substituir imagem",
@@ -153,6 +165,8 @@
         "StructureLevel": "Nível da Estrutura",
         "PriorityHint": "Quanto menor o número, mais alto o edifício (0 - no topo)",
         "GenreChangeHint": "(Mudar o gênero irá alterar a lista de categorias disponíveis)",
+        "CrossGenreSpecialHint": "Permanece na própria categoria em seu gênero e aparece em «Especiais» em todos os outros gêneros.",
+        "ClearInfrastructure": "Remover todas as estruturas construídas neste assentamento",
         "Show": "Mostrar",
         "Hide": "Ocultar",
         "DeleteForever": "Excluir para sempre",
@@ -173,7 +187,8 @@
       "Buttons": {
         "AddGenre": "Adicionar Gênero",
         "AddCategory": "Adicionar Categoria Própria",
-        "SaveSettings": "Salvar Configurações"
+        "SaveSettings": "Salvar Configurações",
+        "ClearInfrastructure": "Limpar infraestrutura"
       },
 
       "Table": {
@@ -192,7 +207,9 @@
       "LevelTooHigh": "Não é possível construir! O nível do prédio ({itemLvl}) é maior que o nível da cidade ({cityLvl}).",
       "OnlyFeaturesAllowed": "Você só pode adicionar Características a uma organização!",
       "BuildPrerequisitesFirst": "Construa as estruturas necessárias primeiro!",
-      "OriginalNotFound": "Prédio original não encontrado no mundo!"
+      "OriginalNotFound": "Prédio original não encontrado no mundo!",
+      "InfraCleared": "A infraestrutura do assentamento foi limpa.",
+      "InfraAlreadyEmpty": "Não há estruturas construídas neste assentamento."
     },
 
     "Tree": {

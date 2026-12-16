@@ -1,6 +1,13 @@
 const BaseActorSheet = foundry.appv1.sheets.ActorSheet;
 const BaseItemSheet = foundry.appv1.sheets.ItemSheet;
 
+function localizeIfKey(value) {
+    if (typeof value === "string" && value.startsWith("KEXBORN.")) {
+        return game.i18n.localize(value);
+    }
+    return value;
+}
+
 function getFallbackGenres() {
     return {
         "fantasy": { name: game.i18n.localize("KEXBORN.Genres.Fantasy"), default: true, categories: { "power": { label: game.i18n.localize("KEXBORN.Categories.Power") }, "cult": { label: game.i18n.localize("KEXBORN.Categories.Cult") }, "entertainment": { label: game.i18n.localize("KEXBORN.Categories.Entertainment") }, "education": { label: game.i18n.localize("KEXBORN.Categories.Education") }, "industry": { label: game.i18n.localize("KEXBORN.Categories.Industry") }, "trade": { label: game.i18n.localize("KEXBORN.Categories.Trade") }, "special": { label: game.i18n.localize("KEXBORN.Categories.Special") } } },
@@ -89,7 +96,7 @@ export class SettlementSheet extends BaseActorSheet {
 
         context.availableGenres = {};
         for (let key in genresConfig) {
-            if (genresConfig[key]?.name) context.availableGenres[key] = genresConfig[key].name;
+            if (genresConfig[key]?.name) context.availableGenres[key] = localizeIfKey(genresConfig[key].name);
         }
 
         let currentGenre = this.actor.system.genre || "fantasy";
@@ -98,13 +105,35 @@ export class SettlementSheet extends BaseActorSheet {
         context.infrastructure = [];
         for (let [catId, catData] of Object.entries(genresConfig[currentGenre].categories || {})) {
             if (!catData.hidden) {
-                context.infrastructure.push({ id: catId, label: catData.label, items: [] });
+                context.infrastructure.push({ id: catId, label: localizeIfKey(catData.label), items: [] });
             }
         }
         
         if (!context.infrastructure.find(c => c.id === "special")) {
             context.infrastructure.push({ id: "special", label: game.i18n.localize("KEXBORN.Categories.Special"), items: [] });
         }
+
+        const worldStructuresByName = new Map();
+        for (let wi of game.items) {
+            if (wi.type === "kexborn-world-manager.city-structure") {
+                worldStructuresByName.set(wi.name, wi);
+            }
+        }
+
+        // Определяем категорию сооружения в текущем жанре (или null, если нужно скрыть)
+        const resolveStructureCategory = (item, useWorldRef = false) => {
+            const worldRef = useWorldRef ? worldStructuresByName.get(item.name) : null;
+            const itemGenre = (worldRef?.system?.genre ?? item.system.genre) || "fantasy";
+            const isCrossGenre = Boolean(worldRef ? worldRef.system.crossGenreSpecial : item.system.crossGenreSpecial);
+
+            if (itemGenre === currentGenre) {
+                return (worldRef?.system?.category ?? item.system.category) || "special";
+            }
+            if (itemGenre === "universal" || isCrossGenre) {
+                return "special";
+            }
+            return null;
+        };
 
         // Новые фракции-актёры (индивидуальное влияние для каждого города)
         context.factions = [];
@@ -137,13 +166,9 @@ export class SettlementSheet extends BaseActorSheet {
                 });
             } else if (item.type === "kexborn-world-manager.city-structure") {
                 builtItemNames.add(item.name);
-                
-                let itemGenre = item.system.genre || "fantasy";
-                let catId = item.system.category || "special";
-                
-                if (itemGenre === "universal" || (itemGenre !== currentGenre && itemGenre !== "universal")) {
-                    catId = "special";
-                }
+
+                const catId = resolveStructureCategory(item, true);
+                if (!catId) continue;
 
                 const safeBonuses = item.system.bonuses || { army: 0, law: 0, culture: 0, wealth: 0, health: 0, science: 0 };
                 let displayItem = { id: item.id, img: item.img, name: item.name, system: item.system, safeLevel: item.system.level || 1, formattedBonuses: {} };
@@ -170,8 +195,7 @@ export class SettlementSheet extends BaseActorSheet {
         if (context.isTreeView) {
             const allStructures = game.items.filter(i => {
                 if (i.type !== "kexborn-world-manager.city-structure") return false;
-                let iGenre = i.system.genre || "fantasy";
-                return iGenre === currentGenre || iGenre === "universal" || builtItemNames.has(i.name);
+                return resolveStructureCategory(i, false) !== null;
             });
             
             context.treeCategories = [];
@@ -180,9 +204,8 @@ export class SettlementSheet extends BaseActorSheet {
                 let catNode = { id: cat.id, label: cat.label, rows: [] };
                 
                 let catItems = allStructures.filter(i => {
-                    let iGenre = i.system.genre || "fantasy";
-                    let iCat = i.system.category || "special";
-                    if (iGenre === "universal" || (iGenre !== currentGenre && iGenre !== "universal")) iCat = "special";
+                    let iCat = resolveStructureCategory(i, false);
+                    if (!context.infrastructure.some(c => c.id === iCat)) iCat = "special";
                     return iCat === cat.id;
                 }).sort((a, b) => {
                     const prioA = a.system.priority || 0;
@@ -398,6 +421,52 @@ export class SettlementSheet extends BaseActorSheet {
         });
 
         if (!this.isEditable) return;
+
+        // Очистка всей построенной инфраструктуры поселения
+        html.find('.clear-infra-btn').on('click', async ev => {
+            ev.preventDefault();
+            if (this.actor.getFlag("kexborn-world-manager", "sheetLocked") ?? true) {
+                return ui.notifications.warn(game.i18n.localize("KEXBORN.Notifications.UnlockToEditInfra"));
+            }
+
+            const structureIds = this.actor.items
+                .filter(i => i.type === "kexborn-world-manager.city-structure")
+                .map(i => i.id);
+
+            if (!structureIds.length) {
+                return ui.notifications.info(game.i18n.localize("KEXBORN.Notifications.InfraAlreadyEmpty"));
+            }
+
+            const doClear = async () => {
+                await this.actor.deleteEmbeddedDocuments("Item", structureIds);
+                ui.notifications.info(game.i18n.localize("KEXBORN.Notifications.InfraCleared"));
+            };
+
+            const title = game.i18n.localize("KEXBORN.UI.ClearInfraDialog.Title");
+            const content = `<p>${game.i18n.localize("KEXBORN.UI.ClearInfraDialog.ConfirmText")}</p>`;
+            const DialogV2 = foundry.applications?.api?.DialogV2;
+
+            if (DialogV2) {
+                DialogV2.confirm({
+                    window: { title },
+                    content,
+                    yes: {
+                        label: game.i18n.localize("KEXBORN.UI.ClearInfraDialog.Yes"),
+                        callback: () => doClear()
+                    },
+                    no: {
+                        label: game.i18n.localize("KEXBORN.UI.ClearInfraDialog.No")
+                    },
+                    rejectClose: false
+                });
+            } else {
+                Dialog.confirm({
+                    title,
+                    content,
+                    yes: () => doClear()
+                });
+            }
+        });
 
         html.find('.influence-slider').on('input change', async ev => {
             ev.preventDefault();
@@ -819,12 +888,13 @@ export class CityStructureSheet extends BaseItemSheet {
         };
         for (let key in genresConfig) {
             if (genresConfig[key]?.name) {
-                context.availableGenres[key] = genresConfig[key].name;
+                context.availableGenres[key] = localizeIfKey(genresConfig[key].name);
             }
         }
 
         context.safeGenre = context.system.genre || "universal";
         if (!context.availableGenres[context.safeGenre]) context.safeGenre = "universal";
+        context.isUniversal = (context.safeGenre === "universal");
 
         context.availableCategories = {};
         
@@ -833,7 +903,7 @@ export class CityStructureSheet extends BaseItemSheet {
         } else {
             let catData = genresConfig[context.safeGenre]?.categories || {};
             for (let [cKey, cData] of Object.entries(catData)) {
-                if (!cData.hidden) context.availableCategories[cKey] = cData.label;
+                if (!cData.hidden) context.availableCategories[cKey] = localizeIfKey(cData.label);
             }
             if (foundry.utils.isEmpty(context.availableCategories)) {
                 context.availableCategories["special"] = game.i18n.localize("KEXBORN.Categories.Special");

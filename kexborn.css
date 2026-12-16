@@ -686,3 +686,8 @@ label:has(input[value="kexborn-world-manager.organization-feature"])::before {
 .kbm-board-form .port-bottom { bottom: -6px; left: calc(50% - 6px); }
 .kbm-board-form .port-left { left: -6px; top: calc(50% - 6px); }
 .kbm-board-form .port-right { right: -6px; top: calc(50% - 6px); }
+
+.kbm-window .clear-infra-btn:hover {
+    background: rgba(220, 53, 69, 0.32) !important;
+    box-shadow: 0 0 6px rgba(220, 53, 69, 0.4);
+}

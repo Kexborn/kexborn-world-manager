@@ -1,21 +1,25 @@
 {
   "TYPES": {
     "Actor": {
-      "kexborn-world-manager.special-place": "Lieu spécial",
+      "kexborn-world-manager.special-place": "Lieu Spécial",
       "kexborn-world-manager.settlement": "Colonie",
       "kexborn-world-manager.organization": "Organisation",
       "kexborn-world-manager.faction": "Faction"
     },
     "Item": {
       "kexborn-world-manager.faction": "Faction (Obsolète)",
-      "kexborn-world-manager.city-structure": "Structure de la ville",
-      "kexborn-world-manager.organization-feature": "Caractéristique de l'organisation"
+      "kexborn-world-manager.city-structure": "Bâtiment Urbain",
+      "kexborn-world-manager.organization-feature": "Capacité d'Organisation"
     }
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "Version du module",
+      "FeedbackLabel": "pour les rapports de bugs, suggestions et retours",
+      "BoostyLabel": "soutenir le développement sur Boosty",
+
       "ThemeName": "Thème",
-      "ThemeHint": "Sélectionnez le style visuel pour les fiches (s'applique à tous les joueurs).",
+      "ThemeHint": "Sélectionnez le style visuel des fiches (s'applique à tous les joueurs).",
       "ThemeDND": "Classique (Clair)",
       "ThemeDNDDark": "Classique (Sombre)",
       "ThemeDark": "Dark Fantasy",
@@ -30,7 +34,7 @@
       "ThemeUniversalDark": "Universel (Sombre)",
 
       "InfraViewName": "Affichage de l'infrastructure",
-      "InfraViewHint": "Choisissez l'apparence de l'onglet des structures dans les colonies.",
+      "InfraViewHint": "Choisissez l'apparence de l'onglet des bâtiments dans les colonies.",
       "InfraViewList": "Liste classique (glisser-déposer depuis les dossiers)",
       "InfraViewTree": "Arbre de développement (boutons interactifs)",
 
@@ -38,37 +42,37 @@
       "EnableNpcsTabHint": "Afficher l'onglet des visages familiers dans les colonies.",
 
       "EnableInfraTabName": "Onglet : Infrastructure",
-      "EnableInfraTabHint": "Afficher l'onglet des structures dans les colonies.",
+      "EnableInfraTabHint": "Afficher l'onglet des bâtiments dans les colonies.",
 
       "ShowSettlementStatsName": "Statistiques de la colonie",
-      "ShowSettlementStatsHint": "Affiche le bloc avec les points d'Armée, de Loi, de Culture, etc. sur l'onglet infrastructure de la colonie.",
+      "ShowSettlementStatsHint": "Affiche le bloc avec les points d'Armée, Loi, Culture, etc. dans l'onglet infrastructure de la colonie.",
 
       "EnableInfluenceTabName": "Onglet : Influence",
       "EnableInfluenceTabHint": "Afficher l'onglet des factions et organisations.",
 
       "GenreMenuName": "Éditeur de genres et catégories",
       "GenreMenuLabel": "Ouvrir l'éditeur",
-      "GenreMenuHint": "Personnalisez la liste des structures disponibles pour la Fantasy, la Sci-Fi, l'Époque Moderne et vos genres personnalisés.",
+      "GenreMenuHint": "Personnalisez la liste des bâtiments disponibles pour Fantasy, Sci-Fi, Moderne et vos propres genres.",
       "GenreMenuTitle": "Paramètres des genres et catégories"
     },
 
     "Migration": {
       "MenuName": "Migrer les factions vers des Acteurs",
       "MenuLabel": "Copier les factions",
-      "MenuHint": "Copie les anciens objets Faction en Acteurs et les remplace automatiquement dans les colonies en conservant l'influence. Les objets d'origine sont conservés.",
-      "Title": "Migrer les factions d'Objets vers Acteurs",
-      "ConfirmText": "Copier tous les anciens objets Faction en Acteurs et les remplacer automatiquement dans les colonies existantes tout en conservant leurs valeurs d'influence ? Les objets Faction d'origine ne seront pas supprimés.",
+      "MenuHint": "Copie les anciens objets Faction vers des Acteurs et les remplace automatiquement dans les colonies en conservant l'influence. Les objets d'origine ne sont pas supprimés.",
+      "Title": "Migrer les factions des Objets vers des Acteurs",
+      "ConfirmText": "Copier tous les anciens objets Faction vers des Acteurs et les remplacer automatiquement dans les colonies existantes tout en conservant leurs valeurs d'influence ? Les objets Faction d'origine ne seront pas supprimés.",
       "RunButton": "Migrer",
       "CancelButton": "Annuler",
-      "Success": "Migration terminée ! Acteurs de faction créés : {created}. Colonies mises à jour : {settlements}."
+      "Success": "Migration terminée ! Acteurs Faction créés : {created}. Colonies mises à jour : {settlements}."
     },
 
     "Genres": {
       "Fantasy": "Fantasy",
-      "Modern": "Époque Moderne",
+      "Modern": "Temps modernes",
       "Scifi": "Sci-Fi",
-      "Universal": "Universel (Multigenre)",
-      "NewGenre": "Nouveau Genre"
+      "Universal": "Universel (Multi-genre)",
+      "NewGenre": "Nouveau genre"
     },
 
     "Categories": {
@@ -81,7 +85,7 @@
       "Trade": "Commerce et Logistique",
       "Military": "Militaire et Guerre",
       "Special": "Spécial",
-      "NewCategory": "Nouvelle Catégorie"
+      "NewCategory": "Nouvelle catégorie"
     },
 
     "Tabs": {
@@ -113,7 +117,7 @@
       "Title": "Sous-types d'organisation",
       "Strongmen": "Costauds",
       "Agility": "Acrobates",
-      "Sages": "Érudits"
+      "Sages": "Sages"
     },
 
     "UI": {
@@ -123,9 +127,17 @@
       "GenreName": "Nom du genre",
       "Category": "Catégorie",
       "Priority": "Priorité",
-      "Features": "Caractéristiques",
+      "Features": "Capacités",
       "SettlementGenre": "Genre de la colonie :",
-      "RequiredStructures": "Structures requises\n(Liens pour l'arbre) :",
+      "CrossGenreSpecial": "Catégorie transversale « Spécial »",
+      "RequiredStructures": "Bâtiments requis\n(Liens de l'arbre) :",
+
+      "ClearInfraDialog": {
+        "Title": "Vider l'infrastructure",
+        "ConfirmText": "Voulez-vous vraiment vider l'infrastructure de la colonie ?",
+        "Yes": "Oui",
+        "No": "Non"
+      },
 
       "BannerMenu": {
         "Replace": "Remplacer l'image",
@@ -136,8 +148,8 @@
         "SettlementName": "Nom de la colonie",
         "OrganizationName": "Nom de l'organisation",
         "FactionName": "Nom de la faction",
-        "StructureName": "Nom de la structure",
-        "FeatureName": "Nom de la caractéristique",
+        "StructureName": "Nom du bâtiment",
+        "FeatureName": "Nom de la capacité",
         "SpecialPlaceName": "Nom du lieu spécial",
         "Link1": "Lien 1",
         "Link2": "Lien 2",
@@ -146,34 +158,37 @@
 
       "Tooltips": {
         "ChangeBanner": "Cliquez pour changer l'image",
-        "BannerMenuHint": "Clic Gauche - remplacer l'image | Clic Droit - menu (montrer aux joueurs)",
-        "LockToggle": "Basculer le verrouillage",
+        "BannerMenuHint": "Clic gauche - remplacer l'image | Clic droit - menu (montrer aux joueurs)",
+        "LockToggle": "Verrouiller/déverrouiller l'édition",
         "RemoveFromCity": "Retirer de la ville",
         "Remove": "Retirer",
-        "StructureLevel": "Niveau de la structure",
-        "PriorityHint": "Plus le nombre est bas, plus le bâtiment est haut (0 - tout en haut)",
-        "GenreChangeHint": "(Changer de genre modifiera la liste des catégories disponibles)",
+        "StructureLevel": "Niveau du bâtiment",
+        "PriorityHint": "Plus le chiffre est bas, plus le bâtiment est placé haut (0 - tout en haut)",
+        "GenreChangeHint": "(Changer le genre modifiera la liste des catégories disponibles)",
+        "CrossGenreSpecialHint": "Reste dans sa catégorie dans son propre genre et apparaît dans « Spécial » pour tous les autres genres.",
+        "ClearInfrastructure": "Supprimer tous les bâtiments construits dans cette colonie",
         "Show": "Afficher",
         "Hide": "Masquer",
         "DeleteForever": "Supprimer définitivement",
         "DeleteGenre": "Supprimer le genre",
-        "DeleteGenreConfirm": "Êtes-vous sûr de vouloir supprimer ce genre et toutes ses catégories ?",
+        "DeleteGenreConfirm": "Voulez-vous vraiment supprimer ce genre et toutes ses catégories ?",
         "DefaultCategory": "Catégorie par défaut",
         "ChangePortrait": "Changer le portrait de l'acteur (pour Image Hover)"
       },
 
       "Notes": {
-        "BonusesHint": "Indiquez quelles statistiques s'améliorent ou diminuent (vous pouvez entrer des nombres négatifs, ex. -1).",
+        "BonusesHint": "Indiquez quelles statistiques augmentent ou diminuent (vous pouvez saisir des nombres négatifs, ex. -1).",
         "GenreMenuDesc": "Ici, vous pouvez créer vos propres genres et configurer les catégories pour chaque genre. Les genres et catégories standard ne peuvent pas être supprimés, mais les catégories par défaut peuvent être masquées.",
-        "PortraitHoverText1": "Portrait de l'acteur (Image Hover) :",
-        "PortraitHoverText2": "Cliquez sur l'icône à gauche pour télécharger un PNG transparent.",
-        "PortraitHoverText3": "Cela remplacera l'image standard de Foundry lors du survol d'un token invisible."
+        "PortraitHoverText1": "Portrait de l'acteur (pour Image Hover) :",
+        "PortraitHoverText2": "Cliquez sur l'icône à gauche pour importer un PNG transparent.",
+        "PortraitHoverText3": "Cela remplacera l'image Foundry par défaut lors du survol d'un token invisible."
       },
 
       "Buttons": {
         "AddGenre": "Ajouter un genre",
         "AddCategory": "Ajouter une catégorie personnalisée",
-        "SaveSettings": "Enregistrer les paramètres"
+        "SaveSettings": "Enregistrer les paramètres",
+        "ClearInfrastructure": "Vider l'infrastructure"
       },
 
       "Table": {
@@ -188,18 +203,20 @@
       "OrgAlreadyAdded": "L'organisation a déjà été ajoutée.",
       "FactionAlreadyAdded": "La faction a déjà été ajoutée.",
       "NpcAlreadyAdded": "Le personnage a déjà été ajouté.",
-      "AlreadyAdded": "\"{name}\" est déjà ajouté(e) !",
-      "LevelTooHigh": "Impossible de construire ! Le niveau du bâtiment ({itemLvl}) est supérieur au niveau de la ville ({cityLvl}).",
-      "OnlyFeaturesAllowed": "Vous ne pouvez ajouter que des caractéristiques à une organisation !",
-      "BuildPrerequisitesFirst": "Construisez d'abord les structures requises !",
-      "OriginalNotFound": "Bâtiment d'origine introuvable dans le monde !"
+      "AlreadyAdded": "« {name} » est déjà ajouté !",
+      "LevelTooHigh": "Construction impossible ! Le niveau du bâtiment ({itemLvl}) est supérieur au niveau de la ville ({cityLvl}).",
+      "OnlyFeaturesAllowed": "Vous ne pouvez ajouter que des Capacités à une organisation !",
+      "BuildPrerequisitesFirst": "Construisez d'abord les bâtiments requis !",
+      "OriginalNotFound": "Bâtiment d'origine introuvable dans le monde !",
+      "InfraCleared": "L'infrastructure de la colonie a été vidée.",
+      "InfraAlreadyEmpty": "Il n'y a aucun bâtiment construit dans cette colonie."
     },
 
     "Tree": {
       "Required": "Requis :",
       "RequiredCityLevel": "Niveau de ville requis :",
       "CurrentLevel": "Actuel :",
-      "ControlsHint": "Clic Gauche - construire/démolir<br/>Clic Droit - ouvrir les détails"
+      "ControlsHint": "Clic gauche - construire/démolir<br/>Clic droit - ouvrir les détails"
     }
   }
 }

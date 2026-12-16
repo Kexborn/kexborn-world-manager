@@ -9,55 +9,59 @@
     "Item": {
       "kexborn-world-manager.faction": "Facción (Obsoleto)",
       "kexborn-world-manager.city-structure": "Estructura de la Ciudad",
-      "kexborn-world-manager.organization-feature": "Característica de la Organización"
+      "kexborn-world-manager.organization-feature": "Rasgo de Organización"
     }
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "Versión del módulo",
+      "FeedbackLabel": "para informes de errores, sugerencias y comentarios",
+      "BoostyLabel": "apoyar el desarrollo en Boosty",
+
       "ThemeName": "Tema",
       "ThemeHint": "Selecciona el estilo visual para las hojas (se aplica a todos los jugadores).",
       "ThemeDND": "Clásico (Claro)",
       "ThemeDNDDark": "Clásico (Oscuro)",
       "ThemeDark": "Fantasía Oscura",
-      "ThemeScifiLightBlue": "Sci-Fi Light blue",
-      "ThemeScifiDarkBlue": "Sci-Fi Dark blue",
-      "ThemeScifiRed": "Sci-Fi Red",
-      "ThemeScifiGreen": "Sci-Fi Green",
-      "ThemeScifiOrange": "Sci-Fi Orange",
-      "ThemeScifiViolet": "Sci-Fi Violet",
-      "ThemeScifiGrey": "Sci-Fi Grey",
+      "ThemeScifiLightBlue": "Sci-Fi Azul claro",
+      "ThemeScifiDarkBlue": "Sci-Fi Azul oscuro",
+      "ThemeScifiRed": "Sci-Fi Rojo",
+      "ThemeScifiGreen": "Sci-Fi Verde",
+      "ThemeScifiOrange": "Sci-Fi Naranja",
+      "ThemeScifiViolet": "Sci-Fi Violeta",
+      "ThemeScifiGrey": "Sci-Fi Gris",
       "ThemeUniversal": "Universal (Claro)",
       "ThemeUniversalDark": "Universal (Oscuro)",
 
-      "InfraViewName": "Visualización de Infraestructura",
+      "InfraViewName": "Vista de Infraestructura",
       "InfraViewHint": "Elige cómo se verá la pestaña de estructuras en los asentamientos.",
       "InfraViewList": "Lista Clásica (arrastrar y soltar desde carpetas)",
       "InfraViewTree": "Árbol de Desarrollo (botones interactivos)",
 
       "EnableNpcsTabName": "Pestaña: Caras Conocidas",
-      "EnableNpcsTabHint": "Muestra la pestaña de caras conocidas en los asentamientos.",
+      "EnableNpcsTabHint": "Mostrar la pestaña de caras conocidas en los asentamientos.",
 
       "EnableInfraTabName": "Pestaña: Infraestructura",
-      "EnableInfraTabHint": "Muestra la pestaña de estructuras en los asentamientos.",
+      "EnableInfraTabHint": "Mostrar la pestaña de estructuras en los asentamientos.",
 
       "ShowSettlementStatsName": "Estadísticas del Asentamiento",
       "ShowSettlementStatsHint": "Muestra el bloque con puntos de Ejército, Ley, Cultura, etc. en la pestaña de infraestructura del asentamiento.",
 
       "EnableInfluenceTabName": "Pestaña: Influencia",
-      "EnableInfluenceTabHint": "Muestra la pestaña de facciones y organizaciones.",
+      "EnableInfluenceTabHint": "Mostrar la pestaña de facciones y organizaciones.",
 
       "GenreMenuName": "Editor de Géneros y Categorías",
       "GenreMenuLabel": "Abrir Editor",
-      "GenreMenuHint": "Personaliza la lista de estructuras disponibles para Fantasía, Ciencia Ficción, Día Moderno y géneros propios.",
-      "GenreMenuTitle": "Ajustes de Géneros y Categorías"
+      "GenreMenuHint": "Personaliza la lista de estructuras disponibles para Fantasía, Sci-Fi, Tiempos Modernos y géneros propios.",
+      "GenreMenuTitle": "Configuración de Géneros y Categorías"
     },
 
     "Migration": {
       "MenuName": "Migrar Facciones a Actores",
       "MenuLabel": "Copiar Facciones",
-      "MenuHint": "Copia los objetos de Facción antiguos a Actores y los reemplaza automáticamente en los asentamientos conservando la influencia. Los objetos originales no se eliminan.",
+      "MenuHint": "Copia los antiguos objetos de Facción a Actores y los reemplaza automáticamente en los asentamientos conservando la influencia. Los objetos originales no se eliminan.",
       "Title": "Migrar Facciones de Objetos a Actores",
-      "ConfirmText": "¿Copiar todos los objetos de Facción antiguos a Actores y reemplazarlos automáticamente en los asentamientos existentes conservando sus valores de influencia? Los objetos de Facción originales no serán eliminados.",
+      "ConfirmText": "¿Copiar todos los antiguos objetos de Facción a Actores y reemplazarlos automáticamente en los asentamientos existentes manteniendo sus valores de influencia? Los objetos de Facción originales no se eliminarán.",
       "RunButton": "Migrar",
       "CancelButton": "Cancelar",
       "Success": "¡Migración completada! Actores de Facción creados: {created}. Asentamientos actualizados: {settlements}."
@@ -65,8 +69,8 @@
 
     "Genres": {
       "Fantasy": "Fantasía",
-      "Modern": "Día Moderno",
-      "Scifi": "Ciencia Ficción",
+      "Modern": "Tiempos Modernos",
+      "Scifi": "Sci-Fi",
       "Universal": "Universal (Multigénero)",
       "NewGenre": "Nuevo Género"
     },
@@ -111,7 +115,7 @@
 
     "OrgSubtypes": {
       "Title": "Subtipos de Organización",
-      "Strongmen": "Fornidos",
+      "Strongmen": "Forzudos",
       "Agility": "Acróbatas",
       "Sages": "Sabios"
     },
@@ -123,9 +127,17 @@
       "GenreName": "Nombre del Género",
       "Category": "Categoría",
       "Priority": "Prioridad",
-      "Features": "Características",
+      "Features": "Rasgos",
       "SettlementGenre": "Género del Asentamiento:",
+      "CrossGenreSpecial": "Categoría transversal «Especiales»",
       "RequiredStructures": "Estructuras requeridas\n(Enlaces del árbol):",
+
+      "ClearInfraDialog": {
+        "Title": "Limpiar infraestructura",
+        "ConfirmText": "¿Estás seguro de que quieres limpiar la infraestructura del asentamiento?",
+        "Yes": "Sí",
+        "No": "No"
+      },
 
       "BannerMenu": {
         "Replace": "Reemplazar imagen",
@@ -137,7 +149,7 @@
         "OrganizationName": "Nombre de la Organización",
         "FactionName": "Nombre de la Facción",
         "StructureName": "Nombre de la Estructura",
-        "FeatureName": "Nombre de la Característica",
+        "FeatureName": "Nombre del Rasgo",
         "SpecialPlaceName": "Nombre del Lugar Especial",
         "Link1": "Enlace 1",
         "Link2": "Enlace 2",
@@ -146,34 +158,37 @@
 
       "Tooltips": {
         "ChangeBanner": "Haz clic para cambiar la imagen",
-        "BannerMenuHint": "Click Izq - reemplazar imagen | Click Der - menú (mostrar a los jugadores)",
+        "BannerMenuHint": "Clic izq. - reemplazar imagen | Clic der. - menú (mostrar a jugadores)",
         "LockToggle": "Alternar bloqueo de edición",
-        "RemoveFromCity": "Eliminar de la ciudad",
+        "RemoveFromCity": "Quitar de la ciudad",
         "Remove": "Eliminar",
         "StructureLevel": "Nivel de la Estructura",
-        "PriorityHint": "Cuanto menor sea el número, más alto estará el edificio (0 - en la cima)",
-        "GenreChangeHint": "(Cambiar el género modificará la lista de categorías disponibles)",
+        "PriorityHint": "Cuanto menor sea el número, más arriba estará el edificio (0 - arriba del todo)",
+        "GenreChangeHint": "(Cambiar el género cambiará la lista de categorías disponibles)",
+        "CrossGenreSpecialHint": "Permanece en su propia categoría dentro de su género y aparece en «Especiales» en los demás géneros.",
+        "ClearInfrastructure": "Eliminar todas las estructuras construidas en este asentamiento",
         "Show": "Mostrar",
         "Hide": "Ocultar",
-        "DeleteForever": "Borrar para siempre",
+        "DeleteForever": "Eliminar para siempre",
         "DeleteGenre": "Eliminar género",
-        "DeleteGenreConfirm": "¿Estás seguro de que quieres eliminar este género y todas sus categorías?",
-        "DefaultCategory": "Categoría por defecto",
+        "DeleteGenreConfirm": "¿Estás seguro de que deseas eliminar este género y todas sus categorías?",
+        "DefaultCategory": "Categoría predeterminada",
         "ChangePortrait": "Cambiar retrato del actor (para Image Hover)"
       },
 
       "Notes": {
         "BonusesHint": "Especifica qué estadísticas mejoran o disminuyen (puedes introducir números negativos, p. ej. -1).",
-        "GenreMenuDesc": "Aquí puedes crear géneros propios y configurar categorías para cada género. Los géneros y categorías estándar no se pueden eliminar, pero las categorías por defecto se pueden ocultar.",
-        "PortraitHoverText1": "Retrato del Actor (Image Hover):",
+        "GenreMenuDesc": "Aquí puedes crear géneros propios y configurar categorías para cada género. Los géneros y categorías estándar no se pueden eliminar, pero las categorías predeterminadas se pueden ocultar.",
+        "PortraitHoverText1": "Retrato del Actor (para Image Hover):",
         "PortraitHoverText2": "Haz clic en el icono de la izquierda para subir un PNG transparente.",
-        "PortraitHoverText3": "Esto reemplazará la imagen estándar de Foundry al pasar el ratón sobre un token invisible."
+        "PortraitHoverText3": "Esto reemplazará la imagen estándar de Foundry al pasar el cursor sobre un token invisible."
       },
 
       "Buttons": {
         "AddGenre": "Añadir Género",
         "AddCategory": "Añadir Categoría Propia",
-        "SaveSettings": "Guardar Ajustes"
+        "SaveSettings": "Guardar Configuración",
+        "ClearInfrastructure": "Limpiar infraestructura"
       },
 
       "Table": {
@@ -189,17 +204,19 @@
       "FactionAlreadyAdded": "La facción ya ha sido añadida.",
       "NpcAlreadyAdded": "El personaje ya ha sido añadido.",
       "AlreadyAdded": "¡\"{name}\" ya está añadido!",
-      "LevelTooHigh": "¡No se puede construir! El nivel del edificio ({itemLvl}) es superior al nivel de la ciudad ({cityLvl}).",
-      "OnlyFeaturesAllowed": "¡Solo puedes añadir Características a una organización!",
+      "LevelTooHigh": "¡No se puede construir! El nivel del edificio ({itemLvl}) es mayor que el nivel de la ciudad ({cityLvl}).",
+      "OnlyFeaturesAllowed": "¡Solo puedes añadir Rasgos a una organización!",
       "BuildPrerequisitesFirst": "¡Construye primero las estructuras requeridas!",
-      "OriginalNotFound": "¡Edificio original no encontrado en el mundo!"
+      "OriginalNotFound": "¡No se encontró el edificio original en el mundo!",
+      "InfraCleared": "La infraestructura del asentamiento ha sido limpiada.",
+      "InfraAlreadyEmpty": "No hay estructuras construidas en este asentamiento."
     },
 
     "Tree": {
       "Required": "Requerido:",
       "RequiredCityLevel": "Nivel de ciudad requerido:",
       "CurrentLevel": "Actual:",
-      "ControlsHint": "Click Izq - construir/demoler<br/>Click Der - abrir detalles"
+      "ControlsHint": "Clic izq. - construir/demoler<br/>Clic der. - abrir detalles"
     }
   }
 }

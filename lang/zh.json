@@ -14,6 +14,10 @@
   },
   "KEXBORN": {
     "Settings": {
+      "ModuleVersion": "模块版本",
+      "FeedbackLabel": "用于错误报告、建议和反馈",
+      "BoostyLabel": "在 Boosty 上支持开发",
+
       "ThemeName": "主题",
       "ThemeHint": "选择角色卡的视觉风格（适用于所有玩家）。",
       "ThemeDND": "经典（明亮）",
@@ -125,7 +129,15 @@
       "Priority": "优先级",
       "Features": "特征",
       "SettlementGenre": "定居点题材：",
+      "CrossGenreSpecial": "跨题材“特殊”类别",
       "RequiredStructures": "所需建筑\n（树状链接）：",
+
+      "ClearInfraDialog": {
+        "Title": "清空基础设施",
+        "ConfirmText": "您确定要清空该定居点的基础设施吗？",
+        "Yes": "是",
+        "No": "否"
+      },
 
       "BannerMenu": {
         "Replace": "更换图片",
@@ -153,6 +165,8 @@
         "StructureLevel": "建筑等级",
         "PriorityHint": "数字越小，建筑越靠上（0 - 在最顶部）",
         "GenreChangeHint": "（更改题材将改变可用类别列表）",
+        "CrossGenreSpecialHint": "在所属题材中保留在原类别，在其他所有题材中显示在“特殊”类别下。",
+        "ClearInfrastructure": "移除此定居点中所有已建造的建筑",
         "Show": "显示",
         "Hide": "隐藏",
         "DeleteForever": "永久删除",
@@ -173,7 +187,8 @@
       "Buttons": {
         "AddGenre": "添加题材",
         "AddCategory": "添加自定义类别",
-        "SaveSettings": "保存设置"
+        "SaveSettings": "保存设置",
+        "ClearInfrastructure": "清空基础设施"
       },
 
       "Table": {
@@ -192,7 +207,9 @@
       "LevelTooHigh": "无法建造！建筑等级（{itemLvl}）高于城市等级（{cityLvl}）。",
       "OnlyFeaturesAllowed": "您只能将“特征”添加到组织中！",
       "BuildPrerequisitesFirst": "请先建造所需建筑！",
-      "OriginalNotFound": "在世界中未找到原始建筑！"
+      "OriginalNotFound": "在世界中未找到原始建筑！",
+      "InfraCleared": "定居点基础设施已清空。",
+      "InfraAlreadyEmpty": "此定居点没有已建造的建筑。"
     },
 
     "Tree": {

@@ -98,6 +98,7 @@ export class CityStructureData extends foundry.abstract.TypeDataModel {
             description: new HTMLField({ initial: "" }),
             genre: new StringField({ initial: "universal" }),
             category: new StringField({ initial: "power" }),
+            crossGenreSpecial: new BooleanField({ initial: false }),
             level: new NumberField({ initial: 1, min: 1, max: 5, integer: true }),
             priority: new NumberField({ initial: 0, integer: true }), 
             bonuses: new SchemaField({
